@@ -49,7 +49,7 @@ npm start                  # 或 docker compose up --build -d
 
 ## 隐私与脱敏
 
-已做全量脱敏：真实员工姓名/手机号（139 条）、客户案例文档（aikefu 整包）、
+已做全量脱敏：真实员工姓名/手机号（139 条）、客服系统整包（含真实客户案例）、
 真实域名、公网/内网 IP、本机路径、账号凭据一律不入库。示例 `YOUR.SERVER.IP` /
 `/mnt/usb-archive` / `CHANGE_ME_*` 请替换为自己的值。
 

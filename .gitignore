@@ -15,8 +15,7 @@ uploads/
 temp/
 temp-check/
 
-# 凭据类文件（历史遗留，入库前请清理 git 历史）
+# 凭据类文件（真实用户数据禁止入库；仓库内的 config/users.json 是脱敏假用户样例）
 info.txt
 cookies.txt
-config/users.json
 config/users.backup.json

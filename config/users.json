@@ -1,0 +1,123 @@
+{
+  "admin": {
+    "username": "admin",
+    "password": "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+    "realName": "演示管理员",
+    "department": "系统部",
+    "phone": "13800000000",
+    "role": "admin",
+    "status": "active",
+    "enabled": true,
+    "disabled": false,
+    "locked": false,
+    "expiresAt": null,
+    "permissions": {
+      "browse": [
+        "/mnt/usb-archive"
+      ],
+      "upload": [
+        "/mnt/usb-archive"
+      ],
+      "download": [
+        "/mnt/usb-archive"
+      ],
+      "delete": [
+        "/mnt/usb-archive"
+      ],
+      "createFolder": [
+        "/mnt/usb-archive"
+      ],
+      "rename": [
+        "/mnt/usb-archive"
+      ],
+      "modify": [
+        "/mnt/usb-archive"
+      ],
+      "archive": [
+        "/mnt/usb-archive"
+      ],
+      "archiveTarget": [
+        "/mnt/usb-archive"
+      ]
+    },
+    "description": "演示管理员（首次部署务必改密）",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "user": {
+    "username": "user",
+    "password": "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+    "realName": "演示用户",
+    "department": "演示部",
+    "phone": "13900000000",
+    "role": "user",
+    "status": "active",
+    "enabled": true,
+    "disabled": false,
+    "locked": false,
+    "expiresAt": null,
+    "permissions": {
+      "browse": [
+        "/mnt/usb-archive/Public"
+      ],
+      "upload": [
+        "/mnt/usb-archive/Users/demo"
+      ],
+      "download": [
+        "/mnt/usb-archive/Public"
+      ],
+      "delete": [
+        "/mnt/usb-archive/Users/demo"
+      ],
+      "createFolder": [
+        "/mnt/usb-archive/Users/demo"
+      ],
+      "rename": [
+        "/mnt/usb-archive/Users/demo"
+      ],
+      "modify": [
+        "/mnt/usb-archive/Users/demo"
+      ],
+      "archive": [
+        "/mnt/usb-archive/Users/demo"
+      ],
+      "archiveTarget": [
+        "/mnt/usb-archive/Archive"
+      ]
+    },
+    "description": "演示普通用户",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "guest": {
+    "username": "guest",
+    "password": "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+    "realName": "演示访客",
+    "department": "演示部",
+    "phone": "13700000000",
+    "role": "guest",
+    "status": "active",
+    "enabled": true,
+    "disabled": false,
+    "locked": false,
+    "expiresAt": null,
+    "permissions": {
+      "browse": [
+        "/mnt/usb-archive/Public"
+      ],
+      "upload": [],
+      "download": [
+        "/mnt/usb-archive/Public"
+      ],
+      "delete": [],
+      "createFolder": [],
+      "rename": [],
+      "modify": [],
+      "archive": [],
+      "archiveTarget": []
+    },
+    "description": "演示访客（只读）",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  }
+}
