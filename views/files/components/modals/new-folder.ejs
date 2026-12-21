@@ -1,0 +1,34 @@
+<div class="modal fade" id="newFolderModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-folder-plus icon-me-2"></i>新建文件夹</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="newFolderForm">
+                    <div class="mb-3">
+                        <label for="folderNameInput" class="form-label">文件夹名称</label>
+                        <input type="text" class="form-control" id="folderNameInput" placeholder="请输入文件夹名称"
+                            required>
+                        <div class="form-text">支持中文、英文、数字、下划线和连字符</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="folderLocationInput" class="form-label">创建位置</label>
+                        <input type="text" class="form-control" id="folderLocationInput" readonly>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <!-- 取消按钮 - 使用叉号图标 -->
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg icon-me-1"></i>取消
+                </button>
+                <!-- 创建按钮 - 使用勾选图标 -->
+                <button type="button" class="btn btn-primary" id="createFolderSubmit">
+                    <i class="bi bi-check-lg icon-me-1"></i>创建
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

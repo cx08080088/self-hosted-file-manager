@@ -1,0 +1,75 @@
+<!-- 角色状态管理模态框 -->
+<div class="modal fade" id="statusModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">角色状态管理</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="statusForm">
+                    <input type="hidden" name="username" id="statusUsername">
+                    
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>当前用户:</strong> <span id="statusUserInfo"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-label fw-bold small mb-2">账户状态</div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="enabled" id="statusEnabled">
+                            <label class="form-check-label" for="statusEnabled">
+                                <i class="bi bi-check-circle me-1"></i>启用账户
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="disabled" id="statusDisabled">
+                            <label class="form-check-label" for="statusDisabled">
+                                <i class="bi bi-slash-circle me-1"></i>禁用账户
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="locked" id="statusLocked">
+                            <label class="form-check-label" for="statusLocked">
+                                <i class="bi bi-lock me-1"></i>锁定账户
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="statusExpiresAt" class="form-label">账户过期时间</label>
+                        <input type="datetime-local" class="form-control" name="expiresAt" id="statusExpiresAt">
+                        <div class="form-text">留空表示永不过期</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-label fw-bold small mb-2">快速设置</div>
+                        <div class="btn-group w-100" role="group">
+                            <button type="button" class="btn btn-outline-success" onclick="setQuickStatus('active')">
+                                <i class="bi bi-check-circle me-1"></i>正常
+                            </button>
+                            <button type="button" class="btn btn-outline-warning" onclick="setQuickStatus('disabled')">
+                                <i class="bi bi-slash-circle me-1"></i>禁用
+                            </button>
+                            <button type="button" class="btn btn-outline-danger" onclick="setQuickStatus('locked')">
+                                <i class="bi bi-lock me-1"></i>锁定
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" onclick="setQuickStatus('expired')">
+                                <i class="bi bi-clock me-1"></i>过期
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg me-1"></i>取消
+                </button>
+                <button type="button" class="btn btn-primary" onclick="updateUserStatus()">
+                    <i class="bi bi-check-lg me-1"></i>保存
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="card-body" id="fileListContainer">
+    <!-- 拖拽上传区域 -->
+    <div id="dragDropArea" class="drag-drop-area">
+        <div class="drag-drop-overlay" id="dragDropOverlay">
+            <div class="drag-drop-content">
+                <i class="bi bi-cloud-upload-fill fs-1 text-primary mb-3"></i>
+                <h5 class="text-primary">拖拽文件到此处上传</h5>
+                <p class="text-muted mb-0">支持多个文件同时上传</p>
+                <div class="mt-3">
+                    <small class="text-muted">或者点击下方文件列表区域选择文件</small>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>
+                            <input type="checkbox" id="selectAll">
+                        </th>
+                        <!-- 名称列 - 使用文件图标 -->
+                        <th><i class="bi bi-file-earmark icon-me-2"></i>名称</th>
+                        <!-- 大小列 - 使用硬盘图标 -->
+                        <th><i class="bi bi-hdd-stack icon-me-2"></i>大小</th>
+                        <!-- 修改时间列 - 使用时钟图标 -->
+                        <th><i class="bi bi-clock-history icon-me-2"></i>修改时间</th>
+                        <!-- 操作列 - 使用设置操作图标 -->
+                        <th><i class="bi bi-gear-fill icon-me-2"></i>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="fileList">
+                    <!-- 文件列表将通过JavaScript动态加载 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

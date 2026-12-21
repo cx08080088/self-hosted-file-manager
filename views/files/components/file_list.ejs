@@ -1,0 +1,62 @@
+<div class="card-body p-0" id="fileListContainer">
+    <!-- 拖拽上传区域 -->
+    <div id="dragDropArea" class="drag-drop-area h-100 min-vh-50">
+        <div class="drag-drop-overlay" id="dragDropOverlay" style="display: none;">
+            <div class="drag-drop-content">
+                <i class="bi bi-cloud-upload-fill fs-1 text-primary mb-3"></i>
+                <h5>松开以开始上传</h5>
+                <p class="text-muted small">文件将直接上传到当前目录</p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 45px;"><input type="checkbox" id="selectAllCheckbox" class="form-check-input"></th>
+                        <th class="sortable-header" data-sort="name" onclick="sortFileList('name')" style="cursor: pointer; user-select: none;">
+                            名称 <i class="bi bi-arrow-down-up sort-icon" id="sort-icon-name"></i>
+                        </th>
+                        <th class="sortable-header" data-sort="size" onclick="sortFileList('size')" style="width: 120px; cursor: pointer; user-select: none;">
+                            大小 <i class="bi bi-arrow-down-up sort-icon" id="sort-icon-size"></i>
+                        </th>
+                        <th class="sortable-header" data-sort="mtime" onclick="sortFileList('mtime')" style="width: 180px; cursor: pointer; user-select: none;">
+                            修改时间 <i class="bi bi-arrow-down-up sort-icon" id="sort-icon-mtime"></i>
+                        </th>
+                        <th style="width: 220px;" class="text-end pe-3">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="fileList">
+                    <tr>
+                        <td colspan="5" class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">加载中...</span>
+                            </div>
+                            <div class="mt-2 text-muted">正在加载文件列表...</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 分页控件 -->
+        <div id="paginationContainer" class="p-3 border-top"></div>
+
+        <!-- 空目录提示 -->
+        <div id="emptyListMessage" class="text-center py-5 d-none">
+            <i class="bi bi-folder2-open display-4 text-muted mb-3 d-block"></i>
+            <h5 class="text-muted">目录为空</h5>
+            <p class="text-muted small">点击右上角"上传"或"新建"开始添加内容</p>
+        </div>
+    </div>
+</div>
+
+<!-- 搜索状态 -->
+<div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
+    <div id="searchStatus" class="small text-muted">
+        <span id="searchBottomStatusText"></span>
+    </div>
+    <div class="small text-muted" id="itemCountInfo">
+        <!-- 项目数量 -->
+    </div>
+</div>

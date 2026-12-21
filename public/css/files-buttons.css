@@ -1,0 +1,214 @@
+/* ============================================================
+   files-buttons.css — /files 文件页按钮样式统一层 (v=20261118-1)
+   ------------------------------------------------------------
+   与 console-buttons.css 同一规范：主题深蓝 #1E3A5F、圆角 0.375rem、
+   轻过渡、主题色焦点环、分页配色统一。
+   设计约束（遵循项目 20261116 按钮统一约定）：
+   1. 纯视觉层：不改任何 class 名称 / DOM 结构 / JS 事件绑定
+      （上传、新建、待办、批量、操作列、模态框按钮行为零影响）。
+   2. 引入位置：files.ejs </head> 之前最后一个 CSS，
+      以同优先级后置覆盖 files.css / ui-enhancements.css 的按钮规则。
+   3. 修复 files.css 既有缺陷：`.btn { border: none }` 抹掉了
+      outline-* 轮廓按钮的边框 → 本层恢复边框。
+   4. 主色（primary / outline-primary / 分页 / 焦点环）→ #1E3A5F；
+      语义色（success/danger/warning/info/secondary）保留 Bootstrap 语义。
+   ============================================================ */
+
+/* ---------- 1. 基础形态统一 + 修复轮廓按钮边框 ---------- */
+.file-list-header .btn,
+.action-buttons .btn,
+.search-tree-card .btn,
+#fileListContainer .btn,
+#sidebarContainer .btn,
+#tasksModal .btn,
+#uploadProgressModal .btn,
+#archiveProgressModal .btn,
+.modal .btn {
+    border-radius: 0.375rem;
+    font-weight: 500;
+    border-width: 1px;
+    border-style: solid;
+    transition: background-color .15s ease-in-out,
+                border-color .15s ease-in-out,
+                color .15s ease-in-out,
+                box-shadow .15s ease-in-out,
+                transform .15s ease-in-out;
+}
+
+/* 轮廓按钮：恢复边框（覆盖 files.css 的 .btn{border:none} 缺陷） */
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-success,
+.btn-outline-danger,
+.btn-outline-warning,
+.btn-outline-info {
+    background-color: transparent;
+    border: 1px solid currentColor;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover,
+.btn-outline-success:hover,
+.btn-outline-danger:hover,
+.btn-outline-warning:hover,
+.btn-outline-info:hover {
+    border: 1px solid currentColor;
+}
+
+/* 实底按钮去渐变，回归纯色（主色见第 2 节，语义色保留 Bootstrap 默认） */
+.btn-primary,
+.btn-success,
+.btn-danger,
+.btn-warning,
+.btn-info,
+.btn-secondary {
+    background-image: none;
+}
+
+/* 悬停：轻过渡，去夸张位移/大阴影 */
+.file-list-header .btn:hover,
+.action-buttons .btn-group .btn:hover,
+.batch-actions .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled,
+.btn.disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.file-list-header .btn:disabled,
+.file-list-header .btn.disabled {
+    opacity: .65;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 统一焦点环（主题色） */
+.btn:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 .2rem rgba(30, 58, 95, .25);
+}
+
+/* ---------- 2. 主色统一：primary / outline-primary → 主题深蓝 ---------- */
+.btn-primary {
+    --bs-btn-bg: #1E3A5F;
+    --bs-btn-border-color: #1E3A5F;
+    --bs-btn-hover-bg: #16304C;
+    --bs-btn-hover-border-color: #152C46;
+    --bs-btn-active-bg: #12283F;
+    --bs-btn-active-border-color: #11243A;
+    --bs-btn-disabled-bg: #1E3A5F;
+    --bs-btn-disabled-border-color: #1E3A5F;
+    --bs-btn-focus-shadow-rgb: 30, 58, 95;
+    background-color: #1E3A5F;
+    border-color: #1E3A5F;
+}
+
+.btn-primary:hover {
+    background-color: #16304C;
+    border-color: #152C46;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #1E3A5F;
+    --bs-btn-border-color: #1E3A5F;
+    --bs-btn-hover-bg: #1E3A5F;
+    --bs-btn-hover-border-color: #1E3A5F;
+    --bs-btn-active-bg: #12283F;
+    --bs-btn-active-border-color: #11243A;
+    --bs-btn-disabled-color: #1E3A5F;
+    --bs-btn-disabled-border-color: #1E3A5F;
+    --bs-btn-focus-shadow-rgb: 30, 58, 95;
+    color: #1E3A5F;
+    border-color: #1E3A5F;
+}
+
+.btn-outline-primary:hover {
+    background-color: #1E3A5F;
+    border-color: #1E3A5F;
+    color: #fff;
+}
+
+/* 操作列里的 outline-primary（下载/重命名等）随主色 */
+.action-buttons .btn-outline-primary {
+    border-color: #1E3A5F;
+    color: #1E3A5F;
+}
+
+.action-buttons .btn-outline-primary:hover {
+    background-color: #1E3A5F;
+    border-color: #1E3A5F;
+    color: #fff;
+}
+
+/* ---------- 3. 分页控件统一（结构是 JS 依赖，只改配色） ---------- */
+#paginationContainer .pagination .page-link {
+    color: #1E3A5F;
+    border-radius: 0.375rem;
+    transition: background-color .15s ease-in-out,
+                border-color .15s ease-in-out,
+                color .15s ease-in-out;
+}
+
+#paginationContainer .pagination .page-item.active .page-link {
+    background-color: #1E3A5F;
+    border-color: #1E3A5F;
+    color: #fff;
+}
+
+#paginationContainer .pagination .page-link:hover {
+    color: #16304C;
+    background-color: #E8EDF3;
+}
+
+#paginationContainer .pagination .page-item.disabled .page-link {
+    color: #6c757d;
+    background-color: #fff;
+}
+
+/* ---------- 4. 操作列按钮尺寸与对齐微调（纯视觉） ---------- */
+.action-buttons .btn-group {
+    gap: .25rem;
+}
+
+.action-buttons .btn-group .btn {
+    margin: 0;
+}
+
+/* 图标基线对齐（图标+文字组合） */
+.btn .bi {
+    vertical-align: -.125em;
+}
+
+/* ---------- 5. input-group 圆角组合保护（地址栏 / 搜索框） ---------- */
+.input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+    margin-left: -1px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.input-group > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu):not(.form-floating) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.input-group > .form-control:first-child,
+.input-group > .input-group-text:first-child {
+    border-top-left-radius: 0.375rem;
+    border-bottom-left-radius: 0.375rem;
+}
+
+.input-group > .btn:last-child,
+.input-group > .input-group-text:last-child {
+    border-top-right-radius: 0.375rem;
+    border-bottom-right-radius: 0.375rem;
+}

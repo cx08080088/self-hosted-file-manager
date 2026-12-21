@@ -1,0 +1,20 @@
+<div id="directories-section" class="content-section">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+            <h5 class="mb-0 fw-bold">目录配置列表</h5>
+            <button class="btn btn-sm btn-outline-primary" onclick="refreshDirectories()">
+                <i class="bi bi-arrow-clockwise"></i> 刷新
+            </button>
+        </div>
+        <div class="card-body p-0">
+            <div id="directory-list-container">
+                <div class="text-center p-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">加载中...</span>
+                    </div>
+                    <p class="mt-2 text-muted">正在加载目录配置...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

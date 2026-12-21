@@ -1,0 +1,99 @@
+/* ============================================================
+   console-buttons.css — 控制台按钮样式统一层 (v=20261116-2)
+   ------------------------------------------------------------
+   设计约束（务必遵守）：
+   1. 仅做视觉统一（圆角 / 主色 / 焦点环 / 过渡 / 分页配色），
+      不改动任何 class 名称、DOM 结构，不影响 JS 事件绑定
+      与状态切换（如 pauseBtn 的 btn-outline-secondary/Success
+      切换、分页 .page-item/.page-link 结构、.active/.disabled）。
+   2. 引入位置：各控制台页面 </head> 之前（最后一个 CSS），
+      保证覆盖页面专属 CSS 与内联样式中同优先级的按钮规则。
+   3. 主色统一为主题深蓝 #1E3A5F（与侧边栏 / 顶部导航一致）。
+      语义色（success/danger/warning/info/secondary）保留
+      Bootstrap 默认，不改。
+   ============================================================ */
+
+/* ---------- 1. 基础形态统一 ---------- */
+.btn {
+    border-radius: 0.375rem;
+    font-weight: 500;
+    transition: background-color .15s ease-in-out,
+                border-color .15s ease-in-out,
+                color .15s ease-in-out,
+                box-shadow .15s ease-in-out;
+}
+
+.btn:disabled,
+.btn.disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* 统一焦点环（主题色） */
+.btn:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 .2rem rgba(30, 58, 95, .25);
+}
+
+/* ---------- 2. 主色统一：btn-primary / btn-outline-primary → 主题深蓝 ---------- */
+.btn-primary {
+    --bs-btn-bg: #1E3A5F;
+    --bs-btn-border-color: #1E3A5F;
+    --bs-btn-hover-bg: #16304C;
+    --bs-btn-hover-border-color: #152C46;
+    --bs-btn-active-bg: #12283F;
+    --bs-btn-active-border-color: #11243A;
+    --bs-btn-disabled-bg: #1E3A5F;
+    --bs-btn-disabled-border-color: #1E3A5F;
+    --bs-btn-focus-shadow-rgb: 30, 58, 95;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #1E3A5F;
+    --bs-btn-border-color: #1E3A5F;
+    --bs-btn-hover-bg: #1E3A5F;
+    --bs-btn-hover-border-color: #1E3A5F;
+    --bs-btn-active-bg: #12283F;
+    --bs-btn-active-border-color: #11243A;
+    --bs-btn-disabled-color: #1E3A5F;
+    --bs-btn-disabled-border-color: #1E3A5F;
+    --bs-btn-focus-shadow-rgb: 30, 58, 95;
+}
+
+/* ---------- 3. 分页控件统一（page-link/page-item 结构是 JS 依赖，只改配色） ---------- */
+.pagination .page-link {
+    color: #1E3A5F;
+    transition: background-color .15s ease-in-out,
+                border-color .15s ease-in-out,
+                color .15s ease-in-out;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #1E3A5F;
+    border-color: #1E3A5F;
+    color: #fff;
+}
+
+.pagination .page-link:hover {
+    color: #16304C;
+    background-color: #E8EDF3;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #6c757d;
+    background-color: #fff;
+}
+
+/* ---------- 4. 操作列按钮统一（.action-buttons 容器类被 JS 复用，只调视觉） ---------- */
+.action-buttons .btn {
+    border-radius: .375rem;
+}
+
+.action-buttons .btn-group {
+    gap: .25rem;
+}
+
+/* ---------- 5. 图标按钮对齐微调（仅图标+文字组合时，纯视觉） ---------- */
+.btn .bi {
+    vertical-align: -.125em;
+}

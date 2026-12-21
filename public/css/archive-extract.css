@@ -1,0 +1,199 @@
+/**
+ * 压缩包解压缩功能样式
+ */
+
+/* 解压缩按钮样式 */
+.extract-btn {
+    transition: all 0.2s ease;
+}
+
+.extract-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.extract-btn:active {
+    transform: scale(0.98);
+}
+
+/* 解压缩进度模态框 */
+#extractProgressModal .modal-dialog {
+    max-width: 600px;
+}
+
+.extract-progress-container {
+    padding: 1.5rem;
+}
+
+.extract-file-list {
+    max-height: 300px;
+    overflow-y: auto;
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.extract-file-item {
+    padding: 0.5rem;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.extract-file-item:last-child {
+    border-bottom: none;
+}
+
+.extract-file-icon {
+    margin-right: 0.75rem;
+    font-size: 1.1rem;
+}
+
+.extract-file-name {
+    flex: 1;
+    word-break: break-all;
+}
+
+.extract-file-size {
+    color: #6c757d;
+    font-size: 0.875rem;
+    margin-left: 1rem;
+}
+
+/* 进度条动画 */
+.extract-progress {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.extract-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #0d6efd, #0a58ca);
+    transition: width 0.3s ease;
+    border-radius: 4px;
+}
+
+.extract-progress-bar.animated {
+    animation: progressStripes 1s linear infinite;
+    background: linear-gradient(
+        90deg,
+        #0d6efd 25%,
+        #0a58ca 25%,
+        #0a58ca 50%,
+        #0d6efd 50%,
+        #0d6efd 75%,
+        #0a58ca 75%
+    );
+    background-size: 20px 20px;
+}
+
+@keyframes progressStripes {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 20px 20px;
+    }
+}
+
+.extract-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.extract-status-text {
+    font-weight: 500;
+    color: #495057;
+}
+
+.extract-status-percent {
+    font-weight: 600;
+    color: #0d6efd;
+}
+
+/* 操作按钮样式 */
+.extract-action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.extract-open-folder-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+}
+
+.extract-open-folder-btn:hover {
+    background: linear-gradient(135deg, #5a6fd6 0%, #6a4190 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* 成功状态样式 */
+.extract-success-icon {
+    width: 80px;
+    height: 80px;
+    background: #d4edda;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: #155724;
+    font-size: 2.5rem;
+    animation: successPulse 0.5s ease;
+}
+
+@keyframes successPulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 错误状态样式 */
+.extract-error-message {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    display: flex;
+    align-items: start;
+    gap: 0.75rem;
+}
+
+.extract-error-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .extract-file-list {
+        max-height: 200px;
+    }
+
+    #extractProgressModal .modal-dialog {
+        margin: 0.5rem;
+    }
+
+    .extract-file-name {
+        font-size: 0.875rem;
+    }
+}

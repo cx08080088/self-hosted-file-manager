@@ -1,0 +1,90 @@
+<!-- 添加角色模态框 -->
+<div class="modal fade" id="addRoleModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">添加新角色</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addRoleForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="add_username" class="form-label">角色名</label>
+                                <input type="text" class="form-control" id="add_username" name="username" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="add_password" class="form-label">密码</label>
+                                <input type="password" class="form-control" id="add_password" name="password" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="add_role" class="form-label">角色</label>
+                                <select class="form-select" id="add_role" name="role">
+                                    <option value="user">普通用户</option>
+                                    <option value="guest">访客</option>
+                                    <option value="admin">管理员</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="add_description" class="form-label">描述</label>
+                                <input type="text" class="form-control" id="add_description" name="description">
+                            </div>
+                            <div class="mb-3">
+                                <label for="add_expiresAt" class="form-label">账户过期时间（可选）</label>
+                                <input type="datetime-local" class="form-control" id="add_expiresAt" name="expiresAt">
+                                <div class="form-text">留空表示永不过期</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="add_browse" class="form-label">浏览权限目录</label>
+                                <textarea class="form-control" id="add_browse" name="browse" rows="2" placeholder="每行一个目录路径，如: E:\Downloads"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="add_upload" class="form-label">上传权限目录</label>
+                                <textarea class="form-control" id="add_upload" name="upload" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="add_download" class="form-label">下载权限目录</label>
+                                <textarea class="form-control" id="add_download" name="download" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="add_delete" class="form-label">删除权限目录</label>
+                                <textarea class="form-control" id="add_delete" name="delete" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="add_createFolder" class="form-label">新建文件夹权限目录</label>
+                                <textarea class="form-control" id="add_createFolder" name="createFolder" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="add_rename" class="form-label">重命名权限目录</label>
+                                <textarea class="form-control" id="add_rename" name="rename" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="add_modify" class="form-label">移动/复制权限目录</label>
+                                <textarea class="form-control" id="add_modify" name="modify" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="add_archive" class="form-label">归档权限目录</label>
+                                <textarea class="form-control" id="add_archive" name="archive" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="add_archiveTarget" class="form-label">归档目标目录</label>
+                                <textarea class="form-control" id="add_archiveTarget" name="archiveTarget" rows="2" placeholder="每行一个目标目录，如: E:\Archive"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg me-1"></i>取消
+                </button>
+                <button type="button" class="btn btn-primary" onclick="addRole()">
+                    <i class="bi bi-person-plus me-1"></i>添加
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+<div class="card">
+  <div
+    class="card-header d-flex flex-column align-items-start file-list-header"
+  >
+    <span class="mb-2"
+      ><i class="bi bi-folder-fill icon-me-2"></i
+      ><span class="emoji-icon emoji-directory"></span>文件目录</span
+    >
+    <div class="btn-group btn-group-sm w-100">
+      <!-- 全部展开按钮 - 使用向下三角图标 -->
+      <button id="expandAll" class="btn btn-outline-secondary" title="全部展开">
+        <i class="bi bi-chevron-double-down"></i>
+        <span class="emoji-icon emoji-expand-all"></span>
+      </button>
+      <!-- 全部收拢按钮 - 使用向右三角图标 -->
+      <button
+        id="collapseAll"
+        class="btn btn-outline-secondary"
+        title="全部收拢"
+      >
+        <i class="bi bi-chevron-right"></i>
+        <span class="emoji-icon emoji-collapse-all"></span>
+      </button>
+      <!-- 刷新按钮 - 使用旋转箭头图标 -->
+      <button id="refreshTree" class="btn btn-outline-secondary" title="刷新">
+        <i class="bi bi-arrow-repeat"></i>
+        <span class="emoji-icon emoji-refresh"></span>
+      </button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="input-group mb-3">
+      <input
+        type="text"
+        class="form-control"
+        id="searchInput"
+        placeholder="搜索文件和目录..."
+      />
+      <!-- 搜索按钮 - 使用搜索图标 -->
+      <button class="btn btn-outline-secondary" type="button" id="searchBtn">
+        <i class="bi bi-search"></i>
+        <span class="emoji-icon emoji-search"></span>
+      </button>
+      <!-- 清除搜索按钮 - 使用清除图标 -->
+      <button
+        class="btn btn-outline-secondary"
+        type="button"
+        id="clearSearchBtn"
+        title="清除搜索"
+      >
+        <i class="bi bi-x-lg"></i>
+        <span class="emoji-icon emoji-clear"></span>
+      </button>
+    </div>
+    <div class="small mb-2" id="searchScope">
+      <!-- 搜索范围信息将通过JavaScript动态生成 -->
+    </div>
+    <div id="fileTree" class="file-tree">
+      <!-- 文件树将通过JavaScript动态加载 -->
+    </div>
+  </div>
+</div>

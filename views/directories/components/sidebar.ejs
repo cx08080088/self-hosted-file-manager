@@ -1,0 +1,45 @@
+<div class="col-md-3">
+    <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+            <h6 class="mb-0 fw-bold">
+                <i class="bi bi-menu-button-wide me-2 text-primary"></i>
+                管理功能
+            </h6>
+        </div>
+        <div class="list-group list-group-flush">
+            <a href="#" class="list-group-item list-group-item-action border-0 py-3" onclick="showSection('directories')">
+                <i class="bi bi-list-ul me-2"></i>目录配置列表
+            </a>
+            <a href="#" class="list-group-item list-group-item-action border-0 py-3" onclick="showSection('add')">
+                <i class="bi bi-plus-circle me-2"></i>添加新配置
+            </a>
+            <a href="#" class="list-group-item list-group-item-action border-0 py-3" onclick="showSection('stats')">
+                <i class="bi bi-graph-up me-2"></i>存储统计信息
+            </a>
+            <hr class="my-0">
+            <a href="#" class="list-group-item list-group-item-action border-0 py-3 text-danger" onclick="reloadConfig()">
+                <i class="bi bi-arrow-clockwise me-2"></i>重载配置
+            </a>
+        </div>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="card stats-card text-white border-0 shadow-sm overflow-hidden" style="border-radius: 12px;">
+        <div class="card-body p-4">
+            <h6 class="card-title d-flex align-items-center mb-3">
+                <i class="bi bi-hdd-fill me-2"></i>
+                快速概览
+            </h6>
+            <div class="row text-center">
+                <div class="col-6 border-end">
+                    <h4 id="totalDirs" class="fw-bold mb-0">-</h4>
+                    <small class="opacity-75">总配置</small>
+                </div>
+                <div class="col-6">
+                    <h4 id="existingDirs" class="fw-bold mb-0">-</h4>
+                    <small class="opacity-75">已连接</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

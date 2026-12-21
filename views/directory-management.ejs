@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>目录管理 - 档案/案卷管理系统</title>
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/directories.css" rel="stylesheet">
+    <style>
+        .directory-card {
+            border-left: 4px solid #1E3A5F;
+            transition: all 0.3s ease;
+        }
+        
+        .directory-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .directory-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background: #1E3A5F;
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .path-display {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            background: #f8f9fa;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            margin: 0.25rem;
+            display: inline-block;
+        }
+    </style>
+    <link href="/css/console-buttons.css?v=20261116-2" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <!-- 顶部导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/home">
+                <i class="bi bi-file-earmark-text"></i> 档案/案卷管理系统
+            </a>
+            
+            <div class="navbar-nav ms-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="d-inline-flex align-items-center">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" style="width: 28px; height: 28px; font-size: 0.8rem;">
+                                <%= (user.realName && user.realName.charAt(0)) || user.username.charAt(0).toUpperCase() %>
+                            </div>
+                            <%= user.realName || user.username %>
+                        </div>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/profile">
+                            <i class="bi bi-person me-2"></i>个人资料
+                        </a></li>
+                        <li><a class="dropdown-item" href="/profile" onclick="document.getElementById('password-tab').click(); return false;">
+                            <i class="bi bi-shield-lock me-2"></i>修改密码
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/logout">
+                            <i class="bi bi-box-arrow-right me-2"></i>退出登录
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- 引入侧边栏组件 -->
+            <%- include('../views/components/admin_sidebar', { activePage: 'directory-management' }) %>
+
+            <!-- 主内容区 -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">目录管理</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="refreshDirectories()">
+                                <i class="bi bi-arrow-clockwise"></i> 刷新
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="exportDirectories()">
+                                <i class="bi bi-download"></i> 导出
+                            </button>
+                        </div>
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addDirectoryModal">
+                            <i class="bi bi-plus-circle"></i> 添加目录
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 目录统计 -->
+                <div class="directory-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalDirectories">-</div>
+                        <div>总目录数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="publicDirectories">-</div>
+                        <div>公共目录</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="privateDirectories">-</div>
+                        <div>私有目录</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="archiveDirectories">-</div>
+                        <div>归档目录</div>
+                    </div>
+                </div>
+
+                <!-- 目录列表 -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-folder-fill me-2"></i>目录列表
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>名称</th>
+                                        <th>路径</th>
+                                        <th>类型</th>
+                                        <th>权限</th>
+                                        <th>创建时间</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="directoriesList">
+                                    <!-- 目录列表将通过JavaScript动态加载 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 添加目录模态框 -->
+    <div class="modal fade" id="addDirectoryModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">添加目录</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addDirectoryForm">
+                        <div class="mb-3">
+                            <label for="directoryName" class="form-label">目录名称</label>
+                            <input type="text" class="form-control" id="directoryName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="directoryPath" class="form-label">目录路径</label>
+                            <input type="text" class="form-control" id="directoryPath" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="directoryType" class="form-label">目录类型</label>
+                            <select class="form-select" id="directoryType" required>
+                                <option value="">请选择类型</option>
+                                <option value="public">公共目录</option>
+                                <option value="private">私有目录</option>
+                                <option value="archive">归档目录</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="directoryDescription" class="form-label">描述</label>
+                            <textarea class="form-control" id="directoryDescription" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveDirectory()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑目录模态框 -->
+    <div class="modal fade" id="editDirectoryModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">编辑目录</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editDirectoryForm">
+                        <input type="hidden" id="editDirectoryId">
+                        <div class="mb-3">
+                            <label for="editDirectoryName" class="form-label">目录名称</label>
+                            <input type="text" class="form-control" id="editDirectoryName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editDirectoryPath" class="form-label">目录路径</label>
+                            <input type="text" class="form-control" id="editDirectoryPath" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editDirectoryType" class="form-label">目录类型</label>
+                            <select class="form-select" id="editDirectoryType" required>
+                                <option value="">请选择类型</option>
+                                <option value="public">公共目录</option>
+                                <option value="private">私有目录</option>
+                                <option value="archive">归档目录</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editDirectoryDescription" class="form-label">描述</label>
+                            <textarea class="form-control" id="editDirectoryDescription" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="updateDirectory()">更新</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚本引用 -->
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/utils/helpers.js"></script>
+    
+    <script>
+        // 页面初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDirectories();
+            updateDirectoryStats();
+        });
+
+        // 加载目录列表
+        function loadDirectories() {
+            fetch('/directories/config')
+                .then(response => response.json())
+                .then(result => {
+                    if (result.directoryMappings) {
+                        const directories = Object.entries(result.directoryMappings).map(([key, dir]) => ({
+                            id: key,
+                            key: key,
+                            name: dir.displayName || key,
+                            path: dir.path,
+                            type: dir.type || 'custom',
+                            description: dir.description,
+                            icon: dir.icon,
+                            color: dir.color,
+                            status: 'active'
+                        }));
+                        renderDirectoriesList(directories);
+                    }
+                })
+                .catch(error => {
+                    console.error('加载目录列表失败:', error);
+                });
+        }
+
+        // 更新目录统计
+        function updateDirectoryStats() {
+            fetch('/directories/stats')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('totalDirectories').textContent = data.totalDirectories || 0;
+                    document.getElementById('publicDirectories').textContent = data.existingDirectories || 0;
+                    document.getElementById('privateDirectories').textContent = '-';
+                    document.getElementById('archiveDirectories').textContent = '-';
+                })
+                .catch(error => {
+                    console.error('获取目录统计失败:', error);
+                });
+        }
+
+        // 渲染目录列表
+        function renderDirectoriesList(directories) {
+            const listBody = document.getElementById('directoriesList');
+            listBody.innerHTML = '';
+            
+            if (!directories || directories.length === 0) {
+                listBody.innerHTML = '<tr><td colspan="7" class="text-center">暂无目录</td></tr>';
+                return;
+            }
+            
+            directories.forEach(directory => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${directory.name}</td>
+                    <td><span class="path-display">${directory.path}</span></td>
+                    <td><span class="badge bg-${getDirectoryTypeColor(directory.type)}">${directory.type}</span></td>
+                    <td>admin</td>
+                    <td>-</td>
+                    <td><span class="badge bg-${directory.status === 'active' ? 'success' : 'secondary'}">${directory.status || 'active'}</span></td>
+                    <td>
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-primary" onclick="editDirectory('${directory.id}')">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            ${directory.id !== 'root' ? `
+                                <button class="btn btn-outline-danger" onclick="deleteDirectory('${directory.id}', '${directory.name}')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                `;
+                listBody.appendChild(row);
+            });
+        }
+
+        // 保存目录
+        function saveDirectory() {
+            const formData = {
+                key: document.getElementById('directoryName').value,
+                path: document.getElementById('directoryPath').value,
+                type: document.getElementById('directoryType').value,
+                description: document.getElementById('directoryDescription').value
+            };
+            
+            fetch('/directories/config', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // 关闭模态框
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('addDirectoryModal'));
+                    modal.hide();
+                    
+                    // 重置表单
+                    document.getElementById('addDirectoryForm').reset();
+                    
+                    // 刷新列表
+                    loadDirectories();
+                    updateDirectoryStats();
+                    
+                    // 显示成功消息
+                    alert('目录添加成功');
+                } else {
+                    alert('添加失败: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('添加目录失败:', error);
+                alert('添加失败，请稍后重试');
+            });
+        }
+
+        // 编辑目录
+        function editDirectory(directoryId) {
+            // 从已加载的数据中查找
+            fetch('/directories/config')
+                .then(response => response.json())
+                .then(result => {
+                    if (result.directoryMappings && result.directoryMappings[directoryId]) {
+                        const dir = result.directoryMappings[directoryId];
+                        document.getElementById('editDirectoryId').value = directoryId;
+                        document.getElementById('editDirectoryName').value = dir.displayName || directoryId;
+                        document.getElementById('editDirectoryPath').value = dir.path;
+                        document.getElementById('editDirectoryType').value = dir.type || 'custom';
+                        document.getElementById('editDirectoryDescription').value = dir.description || '';
+
+                        // 显示模态框
+                        const modal = new bootstrap.Modal(document.getElementById('editDirectoryModal'));
+                        modal.show();
+                    }
+                })
+                .catch(error => {
+                    console.error('获取目录信息失败:', error);
+                });
+        }
+
+        // 更新目录
+        function updateDirectory() {
+            const directoryId = document.getElementById('editDirectoryId').value;
+            const formData = {
+                displayName: document.getElementById('editDirectoryName').value,
+                path: document.getElementById('editDirectoryPath').value,
+                type: document.getElementById('editDirectoryType').value,
+                description: document.getElementById('editDirectoryDescription').value
+            };
+
+            fetch(`/directories/config/${directoryId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // 关闭模态框
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('editDirectoryModal'));
+                    modal.hide();
+
+                    // 刷新列表
+                    loadDirectories();
+                    updateDirectoryStats();
+
+                    // 显示成功消息
+                    alert('目录更新成功');
+                } else {
+                    alert('更新失败: ' + (data.error || data.message));
+                }
+            })
+            .catch(error => {
+                console.error('更新目录失败:', error);
+                alert('更新失败，请稍后重试');
+            });
+        }
+
+        // 删除目录
+        function deleteDirectory(directoryId, directoryName) {
+            if (confirm(`确定要删除目录 "${directoryName}" 吗？此操作不可恢复。`)) {
+                fetch(`/directories/config/${directoryId}`, {
+                    method: 'DELETE'
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // 刷新列表
+                        loadDirectories();
+                        updateDirectoryStats();
+
+                        // 显示成功消息
+                        alert('目录删除成功');
+                    } else {
+                        alert('删除失败: ' + (data.error || data.message));
+                    }
+                })
+                .catch(error => {
+                    console.error('删除目录失败:', error);
+                    alert('删除失败，请稍后重试');
+                });
+            }
+        }
+
+        // 刷新目录列表
+        function refreshDirectories() {
+            loadDirectories();
+            updateDirectoryStats();
+        }
+
+        // 导出目录列表
+        function exportDirectories() {
+            window.location.href = '/directories/config';
+        }
+
+        // 辅助函数
+        function getDirectoryTypeColor(type) {
+            const colors = {
+                'root': 'danger',
+                'public': 'primary',
+                'private': 'warning',
+                'archive': 'info',
+                'custom': 'secondary'
+            };
+            return colors[type] || 'secondary';
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            return date.toLocaleDateString();
+        }
+    </script>
+</body>
+</html>

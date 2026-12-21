@@ -1,0 +1,46 @@
+<form action="/login" method="POST" id="loginForm">
+    <div class="mb-3">
+        <label for="username" class="form-label">
+            <i class="bi bi-person-fill me-2"></i>用户名
+        </label>
+        <div class="login-input-group">
+            <span class="input-group-text">
+                <i class="bi bi-person-fill"></i>
+            </span>
+            <input type="text" class="form-control" id="username" name="username" placeholder="请输入用户名" autocomplete="username" required>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <label for="password" class="form-label">
+            <i class="bi bi-lock-fill me-2"></i>密码
+        </label>
+        <div class="login-input-group">
+            <span class="input-group-text">
+                <i class="bi bi-lock-fill"></i>
+            </span>
+            <input type="password" class="form-control" id="password" name="password" placeholder="请输入密码" autocomplete="current-password" required>
+            <button class="btn" type="button" id="togglePassword" title="显示/隐藏密码">
+                <i class="bi bi-eye" id="passwordIcon"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="form-check mb-4">
+        <input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe">
+        <label class="form-check-label" for="rememberMe">
+            记住登录状态
+        </label>
+    </div>
+
+    <div class="d-grid">
+        <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+            <i class="bi bi-box-arrow-in-right me-2"></i>安全登录
+        </button>
+    </div>
+</form>
+
+<div class="footer-decoration">
+    <i class="bi bi-shield-check-fill text-success me-1"></i>
+    安全通信 · 会话加密保护
+</div>

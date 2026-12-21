@@ -1,9 +1,22 @@
-.env
-.env.*
-node_modules/
-*.log
-data/
-uploads/
+node_modules
+certs/
+*.key
+*.crt
 .DS_Store
-__pycache__/
-*.pyc
+*.log
+
+# 本机环境配置（含会话密钥，禁止入库）
+.env
+.env.local
+
+# 运行时目录
+logs/
+uploads/
+temp/
+temp-check/
+
+# 凭据类文件（历史遗留，入库前请清理 git 历史）
+info.txt
+cookies.txt
+config/users.json
+config/users.backup.json

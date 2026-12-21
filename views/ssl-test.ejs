@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSL协议修复测试 - 档案/案卷管理系统</title>
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/ssl-test.css">
+</head>
+
+<body class="icon-mode-bootstrap">
+    <div class="test-container">
+        <div class="card shadow">
+            <div class="card-header py-3">
+                <h3 class="mb-0 h4">
+                    <i class="bi bi-shield-check me-2"></i>
+                    SSL协议修复测试
+                </h3>
+            </div>
+            <div class="card-body">
+                <h5 class="mb-3">协议信息</h5>
+                <div class="test-item">
+                    <strong>当前协议:</strong>
+                    <span class="protocol-badge <%= (protocol === 'http') ? 'protocol-http' : 'protocol-https' %>">
+                        <%= protocol.toUpperCase() %>
+                    </span>
+                </div>
+                <div class="test-item">
+                    <strong>主机地址:</strong> <%= host %>
+                </div>
+                <div class="test-item">
+                    <strong>完整URL:</strong> <code><%= protocol %>://<%= host %><%= req.url %></code>
+                </div>
+
+                <hr>
+
+                <h5 class="mb-3">静态资源测试</h5>
+                <div class="test-item">
+                    <strong>Bootstrap CSS:</strong>
+                    <span id="bootstrap-css-status" class="status-success">✓ 加载成功</span>
+                </div>
+                <div class="test-item">
+                    <strong>Bootstrap Icons:</strong>
+                    <span id="bootstrap-icons-status" class="status-success">✓ 加载成功</span>
+                </div>
+                <div class="test-item">
+                    <strong>Bootstrap JS:</strong>
+                    <span id="bootstrap-js-status" class="status-success">✓ 加载成功</span>
+                </div>
+                <div class="test-item">
+                    <strong>Favicon:</strong>
+                    <span id="favicon-status" class="status-success">✓ 加载成功</span>
+                </div>
+
+                <hr>
+
+                <h5 class="mb-3">实时运行日志</h5>
+                <div id="console-log">
+                    <!-- JavaScript日志将显示在这里 -->
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center p-3">
+                <a href="/login" class="btn btn-outline-primary me-2">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>返回登录
+                </a>
+                <a href="/files" class="btn btn-success">
+                    <i class="bi bi-folder-open me-2"></i>进入系统
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/ssl-test.js"></script>
+</body>
+
+</html>

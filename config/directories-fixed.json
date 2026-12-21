@@ -1,0 +1,55 @@
+{
+  "directoryMappings": {
+    "root": {
+      "path": "/mnt/usb-archive/",
+      "displayName": "系统根目录",
+      "icon": "🖥️",
+      "color": "#dc3545",
+      "description": "完整的文件系统访问权限",
+      "type": "system"
+    },
+    "public": {
+      "path": "/mnt/usb-archive/Public",
+      "displayName": "公共目录",
+      "icon": "🌐",
+      "color": "#6f42c1",
+      "description": "公共文件共享区",
+      "type": "public"
+    },
+    "legal_archive": {
+      "path": "/mnt/usb-archive/案件归档目录",
+      "displayName": "案件归档目录",
+      "icon": "📋",
+      "color": "#0dcaf0",
+      "description": "法务案件归档存储区",
+      "type": "legal"
+    },
+    "legal_work_directory": {
+      "path": "/mnt/usb-archive/法务工作目录",
+      "displayName": "法务工作目录",
+      "icon": "⚖️",
+      "color": "#6f42c1",
+      "description": "法务工作目录",
+      "type": "legal"
+    }
+  },
+  "defaultDirectories": [
+    "/mnt/usb-archive/Public"
+  ],
+  "systemDirectories": [
+    "/mnt/usb-archive/"
+  ],
+  "autoCreateDirectories": [
+    "/mnt/usb-archive/Public",
+    "/mnt/usb-archive/Users"
+  ],
+  "settings": {
+    "autoCreateMissing": true,
+    "validatePaths": true,
+    "allowCustomDirectories": true,
+    "maxDirectoryDepth": 5,
+    "allowedDriveLetters": [
+      "E"
+    ]
+  }
+}

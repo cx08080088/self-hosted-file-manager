@@ -1,0 +1,49 @@
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5>角色管理</h5>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addRoleModal">
+                        <i class="bi bi-person-plus icon-me-1"></i>
+                        <span class="emoji-icon emoji-user-plus emoji-me-1"></span> 添加角色
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>角色名</th>
+                                    <th>角色</th>
+                                    <th>状态</th>
+                                    <th>有效期</th>
+                                    <th>浏览权限</th>
+                                    <th>上传权限</th>
+                                    <th>下载权限</th>
+                                    <th>删除权限</th>
+                                    <th>新建文件夹</th>
+                                    <th>重命名</th>
+                                    <th>移动/复制</th>
+                                    <th>归档权限</th>
+                                    <th>归档目标</th>
+                                    <th>描述</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="roleTable">
+                                <tr>
+                                    <td colspan="10" class="text-center">
+                                        <div class="spinner-border" role="status">
+                                            <span class="visually-hidden">加载中...</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

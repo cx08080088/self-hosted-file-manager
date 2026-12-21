@@ -1,0 +1,291 @@
+/**
+ * 文件管理系统图标映射规范 - Bootstrap Icons 统一风格
+ * 统一管理系统中所有图标的使用规范，确保语义化和一致性
+ * 版本: v2.0 - Bootstrap Icons 统一标准
+ */
+
+/* ===== 图标使用原则 ===== */
+/*
+1. 语义化：图标必须与其功能语义一致
+2. 一致性：相同功能使用相同图标
+3. 可识别：选择清晰易懂的图标
+4. 统一风格：全部使用 Bootstrap Icons
+5. 适当大小：根据使用场景选择合适的图标尺寸
+*/
+
+/* ===== 主要操作按钮图标 - 推荐使用 ===== */
+
+/* 上传相关 - 推荐使用 bi-cloud-arrow-up */
+.btn-upload { 
+    /* 推荐: bi-cloud-arrow-up (云上传箭头) */
+    /* 备选: bi-cloud-upload (传统上传图标) */
+    /* 避免: bi-upload (过时图标) */
+}
+
+/* 新建文件夹 - 推荐使用 bi-folder-plus */
+.btn-new-folder { 
+    /* 推荐: bi-folder-plus (文件夹加号) */
+    /* 备选: bi-folder-fill (文件夹填充) */
+    /* 避免: bi-folder-symlink (易混淆) */
+}
+
+/* 归档相关 - 推荐使用 bi-clock-history */
+.btn-archive { 
+    /* 推荐: bi-clock-history (历史时钟) */
+    /* 备选: bi-box-seam (打包箱) */
+    /* 避免: bi-archive (过于抽象) */
+}
+
+/* 任务管理 - 推荐使用 bi-list-task */
+.btn-tasks { 
+    /* 推荐: bi-list-task (任务列表) */
+    /* 备选: bi-check2-square (勾选方块) */
+    /* 避免: bi-calendar-check (日历勾选，场景不符) */
+}
+
+/* 删除操作 - 推荐使用 bi-trash3 */
+.btn-delete { 
+    /* 推荐: bi-trash3 (现代垃圾桶) */
+    /* 备选: bi-trash (传统垃圾桶) */
+    /* 避免: bi-x-circle (误认为关闭) */
+}
+
+/* 批量操作 - 推荐使用 bi-list-check */
+.btn-batch { 
+    /* 推荐: bi-list-check (列表勾选) */
+    /* 备选: bi-check-all (全部勾选) */
+    /* 避免: bi-ui-checks (技术图标) */
+}
+
+/* 选择操作 - 推荐使用 bi-check-square */
+.btn-select { 
+    /* 推荐: bi-check-square (勾选方块) */
+    /* 备选: bi-check-all (全部勾选) */
+    /* 特殊: bi-x-square (取消选择) */
+    /* 避免: bi-square (空白方块，无语义) */
+}
+
+/* 下载操作 - 推荐使用 bi-download */
+.btn-download { 
+    /* 推荐: bi-download (标准下载) */
+    /* 备选: bi-cloud-arrow-down (云下载) */
+    /* 避免: bi-download-arrow (过时图标) */
+}
+
+/* 移动操作 - 推荐使用 bi-arrows-move */
+.btn-move { 
+    /* 推荐: bi-arrows-move (移动箭头) */
+    /* 备选: bi-folder-symlink (文件夹移动) */
+    /* 避免: bi-arrow-right-circle (方向单一) */
+}
+
+/* 复制操作 - 推荐使用 bi-files */
+.btn-copy { 
+    /* 推荐: bi-files (多文件) */
+    /* 备选: bi-clipboard (剪贴板) */
+    /* 避免: bi-copy (小图标，不够醒目) */
+}
+
+/* ===== 文件操作图标 ===== */
+
+/* 重命名 - 推荐使用 bi-pencil-square */
+.btn-rename { 
+    /* 推荐: bi-pencil-square (铅笔方块) */
+    /* 备选: bi-pencil (简单铅笔) */
+    /* 避免: bi-type (文字图标，不够直观) */
+}
+
+/* 详情查看 - 推荐使用 bi-info-circle */
+.btn-details { 
+    /* 推荐: bi-info-circle (信息圆圈) */
+    /* 备选: bi-eye (查看眼睛) */
+    /* 避免: bi-file-earmark-text (过于具体) */
+}
+
+/* 打开 - 推荐使用 bi-folder2-open */
+.btn-open { 
+    /* 推荐: bi-folder2-open (文件夹打开) */
+    /* 备选: bi-play-circle (播放图标) */
+    /* 避免: bi-door-open (门图标，易混淆) */
+}
+
+/* ===== 导航操作图标 ===== */
+
+/* 后退 - 推荐使用 bi-chevron-left */
+.btn-back { 
+    /* 推荐: bi-chevron-left (左三角) */
+    /* 备选: bi-arrow-left (左箭头) */
+    /* 避免: bi-skip-backward-start (媒体图标，不符) */
+}
+
+/* 前进 - 推荐使用 bi-chevron-right */
+.btn-forward { 
+    /* 推荐: bi-chevron-right (右三角) */
+    /* 备选: bi-arrow-right (右箭头) */
+    /* 避免: bi-skip-forward-end (媒体图标，不符) */
+}
+
+/* 刷新 - 推荐使用 bi-arrow-repeat */
+.btn-refresh { 
+    /* 推荐: bi-arrow-repeat (重复箭头) */
+    /* 备选: bi-arrow-clockwise (顺时针箭头) */
+    /* 避免: bi-arrow-clockwise (重复名称) */
+}
+
+/* 展开收起 - 推荐使用 bi-caret-right-fill / bi-caret-down-fill */
+.btn-expand { 
+    /* 推荐: bi-caret-right-fill (右三角填充) */
+    /* 备选: bi-chevron-right (右三角) */
+    /* 收起: bi-chevron-down (下三角) */
+}
+
+/* ===== 搜索操作图标 ===== */
+
+/* 搜索 - 推荐使用 bi-search */
+.btn-search { 
+    /* 推荐: bi-search (标准搜索) */
+    /* 备选: bi-funnel (漏斗筛选) */
+    /* 避免: bi-search-heart (心形，不专业) */
+}
+
+/* 清除搜索 - 推荐使用 bi-x-lg */
+.btn-clear-search { 
+    /* 推荐: bi-x-lg (大叉号) */
+    /* 备选: bi-x-circle (叉号圆圈) */
+    /* 避免: bi-eraser (橡皮擦，语义不符) */
+}
+
+/* ===== 状态指示图标 ===== */
+
+/* 成功状态 - 使用勾号图标系列 */
+.status-success { 
+    /* bi-check-circle-fill 填充勾号圆圈 */
+    /* bi-check2 勾号2 */
+    /* bi-patch-check 补丁勾号 */
+}
+
+/* 错误状态 - 使用叉号图标系列 */
+.status-error { 
+    /* bi-x-circle-fill 填充叉号圆圈 */
+    /* bi-exclamation-triangle 三角感叹号 */
+    /* bi-x-lg 大叉号 */
+}
+
+/* 警告状态 - 使用警告图标系列 */
+.status-warning { 
+    /* bi-exclamation-triangle-fill 填充三角感叹号 */
+    /* bi-exclamation-circle-fill 填充圆圈感叹号 */
+    /* bi-dash-circle-fill 填充破折号圆圈 */
+}
+
+/* 信息状态 - 使用信息图标系列 */
+.status-info { 
+    /* bi-info-circle-fill 填充信息圆圈 */
+    /* bi-info-square-fill 填充信息方块 */
+    /* bi-question-circle-fill 填充问号圆圈 */
+}
+
+/* ===== 权限操作图标 ===== */
+
+/* 权限管理 - 使用盾牌图标系列 */
+.btn-permissions { 
+    /* bi-shield-check 盾牌勾选 */
+    /* bi-shield-fill 盾牌填充 */
+    /* bi-lock-fill 锁填充 */
+    /* bi-unlock-fill 解锁填充 */
+}
+
+/* 用户管理 - 使用用户图标系列 */
+.btn-users { 
+    /* bi-people-fill 人群填充 */
+    /* bi-person-circle 个人圆圈 */
+    /* bi-person-fill 个人填充 */
+}
+
+/* 设置管理 - 使用齿轮图标系列 */
+.btn-settings { 
+    /* bi-gear-fill 齿轮填充 */
+    /* bi-sliders 滑块 */
+    /* bi-three-dots 三点 */
+}
+
+/* ===== 目录操作图标 ===== */
+
+/* 目录管理 - 使用文件夹图标系列 */
+.btn-directory { 
+    /* bi-folder-fill 文件夹填充 */
+    /* bi-folder2-open 文件夹2打开 */
+    /* bi-stack 堆栈 */
+}
+
+/* 根目录 - 使用房屋图标系列 */
+.btn-home { 
+    /* bi-house-door-fill 房门填充 */
+    /* bi-house-fill 房屋填充 */
+    /* bi-grid-3x3-gap 3x3网格 */
+}
+
+/* ===== 文件类型图标 ===== */
+
+/* 图片文件 */
+.file-type-image { /* bi-file-image */ }
+/* 视频文件 */
+.file-type-video { /* bi-file-play */ }
+/* 音频文件 */
+.file-type-audio { /* bi-file-music */ }
+/* 文档文件 */
+.file-type-document { /* bi-file-text */ }
+/* 压缩文件 */
+.file-type-archive { /* bi-file-zip */ }
+/* 代码文件 */
+.file-type-code { /* bi-file-code */ }
+/* 默认文件 */
+.file-type-default { /* bi-file-earmark */ }
+
+/* ===== 辅助图标 ===== */
+
+/* 加载中 */
+.icon-loading { /* bi-arrow-repeat */ }
+/* 关闭 */
+.icon-close { /* bi-x-lg */ }
+/* 确认 */
+.icon-confirm { /* bi-check-lg */ }
+/* 取消 */
+.icon-cancel { /* bi-x-lg */ }
+/* 复制链接 */
+.icon-copy-link { /* bi-clipboard */ }
+/* 外部链接 */
+.icon-external-link { /* bi-box-arrow-up-right */ }
+
+/* ===== Bootstrap Icons 标准尺寸 ===== */
+/* Bootstrap Icons 默认继承父元素字体大小 */
+.icon-xs { font-size: 0.75rem; }  /* 12px */
+.icon-sm { font-size: 0.875rem; } /* 14px */
+.icon-md { font-size: 1rem; }     /* 16px - 默认大小 */
+.icon-lg { font-size: 1.25rem; }  /* 20px */
+.icon-xl { font-size: 1.5rem; }   /* 24px */
+
+/* ===== Bootstrap Icons 标准间距 ===== */
+/* 使用 Bootstrap 的 spacing 系统 (0.25rem = 4px) */
+.icon-me-0 { margin-right: 0; }      /* 0px */
+.icon-me-1 { margin-right: 0.25rem; } /* 4px - 紧凑 */
+.icon-me-2 { margin-right: 0.5rem; }  /* 8px - 标准 */
+.icon-me-3 { margin-right: 0.75rem; } /* 12px - 宽松 */
+.icon-me-4 { margin-right: 1rem; }   /* 16px - 很宽 */
+
+.icon-ms-0 { margin-left: 0; }      /* 0px */
+.icon-ms-1 { margin-left: 0.25rem; } /* 4px - 紧凑 */
+.icon-ms-2 { margin-left: 0.5rem; }  /* 8px - 标准 */
+.icon-ms-3 { margin-left: 0.75rem; } /* 12px - 宽松 */
+.icon-ms-4 { margin-left: 1rem; }   /* 16px - 很宽 */
+
+/* ===== 图标使用建议 ===== */
+/*
+按钮图标推荐尺寸: icon-md (1rem) 或 icon-sm (0.875rem)
+标题图标推荐尺寸: icon-lg (1.25rem) 或 icon-xl (1.5rem)
+表格图标推荐尺寸: icon-sm (0.875rem)
+
+按钮图标推荐间距: icon-me-1 (0.25rem) 或 icon-me-2 (0.5rem)
+标题图标推荐间距: icon-me-2 (0.5rem)
+表格图标推荐间距: icon-me-1 (0.25rem)
+*/

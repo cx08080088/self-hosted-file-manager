@@ -1,0 +1,63 @@
+/* Admin Page Styles */
+
+.icon-me-1 { margin-right: 0.25rem; }
+.emoji-me-1 { margin-right: 0.25rem; }
+
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border-radius: 0.5rem;
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+    padding: 1rem 1.25rem;
+}
+
+.table th {
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: #6c757d;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.badge {
+    padding: 0.5em 0.75em;
+    font-weight: 500;
+}
+
+.action-buttons .btn-group {
+    gap: 0.25rem;
+}
+
+.action-buttons .btn {
+    border-radius: 0.375rem;
+}
+
+/* Modal styles */
+.modal-content {
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    border-bottom: 1px solid #f1f3f4;
+    padding: 1.25rem 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid #f1f3f4;
+    padding: 1rem 1.5rem;
+}
+
+/* Tooltip like effect for truncated text */
+.table td small[title] {
+    cursor: help;
+}

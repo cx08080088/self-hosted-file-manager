@@ -1,0 +1,80 @@
+<div class="d-flex flex-wrap gap-2">
+    <!-- 上传文件按钮 - 使用云上传图标 -->
+    <button id="uploadBtn" class="btn btn-sm btn-primary" data-bs-toggle="modal"
+        data-bs-target="#uploadModal" disabled>
+        <i class="bi bi-cloud-arrow-up icon-me-1"></i>
+        <span class="emoji-icon emoji-upload emoji-me-1"></span>上传文件
+    </button>
+    <!-- 新建文件夹按钮 - 使用文件夹创建图标 -->
+    <button id="newFolderBtn" class="btn btn-sm btn-success" disabled>
+        <i class="bi bi-folder-plus icon-me-1"></i>
+        <span class="emoji-icon emoji-new-folder emoji-me-1"></span>新建文件夹
+    </button>
+    <!-- 归档历史按钮 - 使用历史图标 -->
+    <button id="archiveHistoryBtn" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-clock-history icon-me-1"></i>
+        <span class="emoji-icon emoji-history emoji-me-1"></span>归档历史
+    </button>
+    <!-- 待办任务按钮 - 使用任务列表图标 -->
+    <button id="tasksBtn" class="btn btn-sm btn-info position-relative" data-bs-toggle="modal"
+        data-bs-target="#tasksModal">
+        <i class="bi bi-list-task icon-me-1"></i>
+        <span class="emoji-icon emoji-tasks emoji-me-1"></span>待办
+        <span id="taskCount"
+            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+    </button>
+    <!-- 批量操作下拉菜单 - 使用列表勾选图标 -->
+    <div class="btn-group btn-group-sm">
+        <button type="button" class="btn btn-sm btn-outline-primary dropdown-toggle"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-list-check icon-me-1"></i>
+            <span class="emoji-icon emoji-batch emoji-me-1"></span>批量操作
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <!-- 全选 - 使用全勾选图标 -->
+            <li><a class="dropdown-item" href="#" id="selectAllItems"
+                    onclick="selectAllItems()">
+                    <i class="bi bi-check-all icon-me-2 text-primary"></i>
+                    <span
+                        class="emoji-icon emoji-select-all emoji-me-2 text-primary"></span>全选</a>
+            </li>
+            <!-- 取消选择 - 使用叉号方块图标 -->
+            <li><a class="dropdown-item" href="#" id="selectNoneItems"
+                    onclick="selectNoneItems()">
+                    <i class="bi bi-x-square icon-me-2 text-secondary"></i>
+                    <span
+                        class="emoji-icon emoji-select-none emoji-me-2 text-secondary"></span>取消选择</a>
+            </li>
+            <li>
+                <hr class="dropdown-divider">
+            </li>
+            <!-- 批量下载 - 使用下载图标 -->
+            <li><a class="dropdown-item" href="#" id="downloadSelected"
+                    onclick="showBatchDownloadDialogEnhanced()">
+                    <i class="bi bi-download icon-me-2 text-success"></i>
+                    <span
+                        class="emoji-icon emoji-download emoji-me-2 text-success"></span>批量下载</a>
+            </li>
+            <!-- 批量移动 - 使用移动图标 -->
+            <li><a class="dropdown-item" href="#" id="moveSelected"
+                    onclick="showBatchMoveDialog()">
+                    <i class="bi bi-arrows-move icon-me-2 text-warning"></i>
+                    <span class="emoji-icon emoji-move emoji-me-2 text-warning"></span>批量移动</a>
+            </li>
+            <!-- 批量复制 - 使用复制图标 -->
+            <li><a class="dropdown-item" href="#" id="copySelected"
+                    onclick="showBatchCopyDialog()">
+                    <i class="bi bi-files icon-me-2 text-info"></i>
+                    <span class="emoji-icon emoji-copy emoji-me-2 text-info"></span>批量复制</a>
+            </li>
+            <li>
+                <hr class="dropdown-divider">
+            </li>
+            <!-- 批量删除 - 使用垃圾桶图标 -->
+            <li><a class="dropdown-item text-danger" href="#" id="deleteSelected"
+                    onclick="showDeleteConfirmationDialog()">
+                    <i class="bi bi-trash3 icon-me-2"></i>
+                    <span class="emoji-icon emoji-delete emoji-me-2"></span>批量删除</a></li>
+        </ul>
+    </div>
+</div>

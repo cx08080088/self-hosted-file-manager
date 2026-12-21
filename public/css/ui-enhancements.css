@@ -1,0 +1,496 @@
+/**
+ * 文件管理系统用户体验优化样式
+ */
+
+/* 增强的拖拽上传样式 */
+.drag-drop-area {
+    border: 2px dashed #dee2e6;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    position: relative;
+    min-height: 200px;
+}
+
+.drag-drop-area.drag-over {
+    border-color: #0d6efd;
+    background-color: rgba(13, 110, 253, 0.05);
+    box-shadow: 0 0 20px rgba(13, 110, 253, 0.1);
+}
+
+.drag-drop-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(13, 110, 253, 0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    border-radius: 12px;
+}
+
+.drag-drop-content {
+    text-align: center;
+    color: white;
+    animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 文件预览样式 */
+.file-preview-item {
+    transition: background-color 0.2s ease;
+}
+
+.file-preview-item:hover {
+    background-color: #f8f9fa;
+}
+
+.file-preview-thumbnail {
+    flex-shrink: 0;
+}
+
+.file-preview-thumbnail img {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.file-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* 批量操作工具栏样式 */
+.batch-operation-toolbar {
+    margin-bottom: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.batch-info {
+    font-weight: 600;
+    color: #495057;
+}
+
+.batch-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.batch-actions .btn {
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+}
+
+.batch-actions .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.batch-actions .btn:disabled {
+    transform: none;
+    box-shadow: none;
+}
+
+/* 文件选择状态样式 */
+.file-row {
+    transition: background-color 0.2s ease;
+}
+
+.file-row.selected {
+    background-color: rgba(13, 110, 253, 0.1);
+    border-left: 4px solid #0d6efd;
+}
+
+.file-row:hover {
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+.file-row.selected:hover {
+    background-color: rgba(13, 110, 253, 0.15);
+}
+
+.file-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* 上传选项样式 */
+.upload-options {
+    background-color: #f8f9fa;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.upload-options .form-check {
+    margin-bottom: 8px;
+}
+
+.upload-options .form-check:last-child {
+    margin-bottom: 0;
+}
+
+/* 进度条样式优化 */
+.progress {
+    height: 8px;
+    border-radius: 4px;
+    background-color: #e9ecef;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 0.3s ease;
+    background: linear-gradient(90deg, #0d6efd 0%, #0b5ed7 100%);
+}
+
+.progress-bar-animated {
+    background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.15) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.15) 50%,
+        rgba(255, 255, 255, 0.15) 75%,
+        transparent 75%,
+        transparent
+    );
+    background-size: 1rem 1rem;
+    animation: progress-bar-stripes 1s linear infinite;
+}
+
+@keyframes progress-bar-stripes {
+    0% {
+        background-position-x: 1rem;
+    }
+}
+
+/* 模态框样式增强 */
+.modal-content {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+.modal-header {
+    border-bottom: 1px solid #dee2e6;
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.modal-footer {
+    border-top: 1px solid #dee2e6;
+    border-radius: 0 0 12px 12px;
+    background: #f8f9fa;
+}
+
+/* Toast 通知样式增强 */
+.toast-container {
+    z-index: 9999;
+}
+
+.toast {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+}
+
+.toast.success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+}
+
+.toast.error {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+}
+
+.toast.warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+}
+
+.toast.info {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .batch-operation-toolbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .batch-actions {
+        justify-content: center;
+    }
+    
+    .batch-actions .btn {
+        font-size: 0.8rem;
+        padding: 0.375rem 0.75rem;
+    }
+    
+    .file-preview-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .file-actions {
+        margin-top: 8px;
+    }
+}
+
+/* 加载动画 */
+.spinner-border {
+    border-width: 0.25em;
+}
+
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.125em;
+}
+
+/* 文件图标样式 */
+.file-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 18px;
+    color: white;
+    margin-right: 12px;
+}
+
+.file-icon.image { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+.file-icon.video { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+.file-icon.audio { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+.file-icon.document { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+.file-icon.archive { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+.file-icon.code { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+.file-icon.default { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+
+/* 拖拽时的视觉反馈 */
+.dragging {
+    cursor: grabbing !important;
+    user-select: none;
+}
+
+.drop-target {
+    border: 2px solid #0d6efd !important;
+    background-color: rgba(13, 110, 253, 0.1) !important;
+}
+
+/* 快捷键提示 */
+.keyboard-hint {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.keyboard-hint.show {
+    opacity: 1;
+}
+
+/* 文件预览模态框 */
+.file-preview-modal .modal-dialog {
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+.file-preview-modal .modal-body {
+    padding: 0;
+    overflow: hidden;
+}
+
+.file-preview-content {
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+}
+
+.file-preview-content img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.file-preview-content iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* 状态指示器 */
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status-indicator.success { background-color: #10b981; }
+.status-indicator.error { background-color: #ef4444; }
+.status-indicator.warning { background-color: #f59e0b; }
+.status-indicator.info { background-color: #3b82f6; }
+
+/* 动画效果 */
+.fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.slide-up {
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 焦点样式 */
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    border-color: #0d6efd;
+}
+
+/* 无障碍支持 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+    .drag-drop-area {
+        border-color: #495057;
+        background-color: #212529;
+    }
+    
+    .drag-drop-area.drag-over {
+        border-color: #0d6efd;
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+    
+    .batch-operation-toolbar {
+        background: linear-gradient(135deg, #212529 0%, #343a40 100%);
+    }
+    
+    .modal-content {
+        background-color: #212529;
+        color: #fff;
+    }
+    
+    .modal-header,
+    .modal-footer {
+        background: linear-gradient(135deg, #343a40 0%, #495057 100%);
+        border-color: #495057;
+    }
+}
+
+/* 批量操作进度最小化样式 */
+#batchOperationProgressModal.batch-minimized {
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    width: auto !important;
+    z-index: 1050 !important;
+    margin: 0 !important;
+}
+
+#batchOperationProgressModal.batch-minimized .modal-dialog.batch-progress-minimized {
+    position: static !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+    min-width: 280px;
+    max-width: 350px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+#batchOperationProgressModal.batch-minimized .modal-content {
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+#batchOperationProgressModal.batch-minimized .modal-header {
+    padding: 10px 16px;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    user-select: none;
+    background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+    color: white;
+}
+
+#batchOperationProgressModal.batch-minimized .modal-header h5 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* 最小化背景 - 透明且不阻止交互 */
+.modal-backdrop.minimized {
+    position: fixed !important;
+    bottom: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    height: auto !important;
+    top: auto !important;
+    left: auto !important;
+    opacity: 0 !important;
+    background-color: transparent !important;
+    pointer-events: none !important;
+}

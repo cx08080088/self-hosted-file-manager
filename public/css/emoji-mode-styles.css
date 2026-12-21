@@ -1,0 +1,459 @@
+/**
+ * Emoji 图标模式专用样式
+ * 为Emoji图标模式提供额外的样式支持和优化
+ */
+
+/* ===== Emoji模式基础样式 ===== */
+body.icon-mode-emoji {
+    /* 确保Emoji字体系列 */
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", "EmojiSymbols", system-ui, -apple-system, sans-serif;
+}
+
+/* ===== Bootstrap图标隐藏（Emoji模式时） ===== */
+body.icon-mode-emoji .bi {
+    display: none !important;
+}
+
+/* ===== Emoji图标显示（Emoji模式时） ===== */
+body.icon-mode-emoji .emoji-icon {
+    display: inline-block !important;
+}
+
+/* ===== Bootstrap模式时隐藏Emoji图标 ===== */
+body.icon-mode-bootstrap .emoji-icon {
+    display: none !important;
+}
+
+/* ===== Bootstrap模式时显示Bootstrap图标 ===== */
+body.icon-mode-bootstrap .bi {
+    display: inline-block !important;
+}
+
+/* ===== Emoji图标优化 ===== */
+.emoji-icon {
+    /* 防止选中 */
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    
+    /* 确保对齐 */
+    vertical-align: middle;
+    line-height: 1;
+    
+    /* 防止拖拽 */
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+    
+    /* 确保字体渲染 */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    
+    /* 防止模糊 */
+    transform: translateZ(0);
+    
+    /* 提升性能 */
+    will-change: transform;
+}
+
+/* ===== 按钮中Emoji图标样式 ===== */
+.btn .emoji-icon {
+    /* 按钮中图标稍微小一点 */
+    font-size: 0.875em;
+    
+    /* 确保与文字对齐 */
+    vertical-align: baseline;
+    position: relative;
+    top: -0.05em;
+}
+
+/* ===== 表格中Emoji图标样式 ===== */
+.table .emoji-icon {
+    /* 表格中图标适中大小 */
+    font-size: 1em;
+    
+    /* 紧凑对齐 */
+    vertical-align: text-bottom;
+}
+
+/* ===== 导航栏Emoji图标样式 ===== */
+.navbar .emoji-icon {
+    /* 导航栏图标适中 */
+    font-size: 1em;
+    
+    /* 确保与文字对齐 */
+    vertical-align: baseline;
+}
+
+/* ===== 模态框标题Emoji图标样式 ===== */
+.modal-title .emoji-icon {
+    /* 模态框标题图标稍大 */
+    font-size: 1.1em;
+    
+    /* 垂直对齐 */
+    vertical-align: baseline;
+}
+
+/* ===== 卡片标题Emoji图标样式 ===== */
+.card-header .emoji-icon {
+    /* 卡片标题图标 */
+    font-size: 1em;
+    
+    /* 确保对齐 */
+    vertical-align: baseline;
+}
+
+/* ===== 状态指示器Emoji图标样式 ===== */
+.badge .emoji-icon {
+    /* 徽章中图标较小 */
+    font-size: 0.75em;
+    
+    /* 居中对齐 */
+    vertical-align: middle;
+}
+
+/* ===== 下拉菜单Emoji图标样式 ===== */
+.dropdown-item .emoji-icon {
+    /* 下拉菜单图标 */
+    font-size: 1em;
+    
+    /* 与文字对齐 */
+    vertical-align: baseline;
+    margin-right: 0.5rem;
+}
+
+/* ===== 表单元素Emoji图标样式 ===== */
+.form-label .emoji-icon {
+    /* 表单标签图标 */
+    font-size: 1em;
+    
+    /* 与文字对齐 */
+    vertical-align: baseline;
+}
+
+.form-text .emoji-icon {
+    /* 表单帮助文字图标 */
+    font-size: 0.875em;
+    opacity: 0.7;
+}
+
+/* ===== 加载动画Emoji图标 ===== */
+.emoji-loading {
+    animation: emoji-spin 1s linear infinite;
+}
+
+@keyframes emoji-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ===== 脉冲动画Emoji图标 ===== */
+.emoji-pulse {
+    animation: emoji-pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes emoji-pulse {
+    from { 
+        transform: scale(1); 
+        opacity: 1;
+    }
+    to { 
+        transform: scale(1.1); 
+        opacity: 0.8;
+    }
+}
+
+/* ===== 悬停效果 ===== */
+.emoji-hover:hover {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+/* ===== 禁用状态 ===== */
+.emoji-disabled {
+    opacity: 0.4;
+    filter: grayscale(80%);
+    pointer-events: none;
+}
+
+/* ===== 成功状态 ===== */
+.emoji-success {
+    filter: hue-rotate(120deg) brightness(1.2);
+}
+
+/* ===== 错误状态 ===== */
+.emoji-error {
+    filter: hue-rotate(0deg) saturate(2);
+}
+
+/* ===== 警告状态 ===== */
+.emoji-warning {
+    filter: hue-rotate(45deg) saturate(1.5);
+}
+
+/* ===== 信息状态 ===== */
+.emoji-info {
+    filter: hue-rotate(200deg) saturate(1.2);
+}
+
+/* ===== 暗色主题适配 ===== */
+@media (prefers-color-scheme: dark) {
+    body.icon-mode-emoji {
+        /* 暗色主题下调整Emoji渲染 */
+        filter: brightness(0.9) contrast(1.1);
+    }
+}
+
+/* ===== 高对比度模式适配 ===== */
+@media (prefers-contrast: high) {
+    .emoji-icon {
+        /* 高对比度模式下增强可见性 */
+        filter: contrast(1.2);
+    }
+}
+
+/* ===== 减少动画模式适配 ===== */
+@media (prefers-reduced-motion: reduce) {
+    .emoji-loading,
+    .emoji-pulse,
+    .emoji-hover {
+        animation: none;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ===== 响应式适配 ===== */
+/* 小屏幕设备 */
+@media (max-width: 576px) {
+    .emoji-icon {
+        /* 小屏幕上稍微减小图标 */
+        font-size: 0.9em;
+    }
+    
+    .btn .emoji-icon {
+        font-size: 0.8em;
+    }
+    
+    .table .emoji-icon {
+        font-size: 0.9em;
+    }
+}
+
+/* 大屏幕设备 */
+@media (min-width: 1400px) {
+    .emoji-icon {
+        /* 大屏幕上稍微增大图标 */
+        font-size: 1.1em;
+    }
+}
+
+/* ===== 打印样式 ===== */
+@media print {
+    .emoji-icon {
+        /* 打印时确保Emoji清晰可见 */
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        filter: none !important;
+    }
+}
+
+/* ===== 特殊Emoji修复 ===== */
+/* 某些Emoji需要特殊对齐处理 */
+.emoji-icon[content="📁"] {
+    transform: translateY(-1px);
+}
+
+.emoji-icon[content="📂"] {
+    transform: translateY(-1px);
+}
+
+.emoji-icon[content="🔒"] {
+    transform: translateY(-2px);
+}
+
+.emoji-icon[content="🔓"] {
+    transform: translateY(-2px);
+}
+
+/* ===== 组合图标样式 ===== */
+.emoji-combo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1em;
+}
+
+.emoji-combo .emoji-icon {
+    font-size: 0.8em;
+}
+
+/* ===== 图标切换过渡效果 ===== */
+.icon-transition .emoji-icon {
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+
+.icon-transition-enter {
+    animation: iconEnter 0.3s ease-out;
+}
+
+.icon-transition-exit {
+    animation: iconExit 0.3s ease-in;
+}
+
+@keyframes iconEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotate(-10deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes iconExit {
+    from {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.8) rotate(10deg);
+    }
+}
+
+/* ===== 加载状态指示器 ===== */
+.emoji-loader {
+    display: inline-block;
+    position: relative;
+    width: 1.5em;
+    height: 1.5em;
+}
+
+.emoji-loader::before {
+    content: "⏳";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5em;
+    animation: emoji-pulse 1s ease-in-out infinite;
+}
+
+/* ===== 错误状态指示器 ===== */
+.emoji-error-indicator {
+    display: inline-block;
+    position: relative;
+    color: #dc3545;
+}
+
+.emoji-error-indicator::before {
+    content: "❌";
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}
+
+/* ===== 成功状态指示器 ===== */
+.emoji-success-indicator {
+    display: inline-block;
+    position: relative;
+    color: #198754;
+}
+
+.emoji-success-indicator::before {
+    content: "✅";
+    animation: bounce 0.6s ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-5px); }
+    60% { transform: translateY(-3px); }
+}
+
+/* ===== 工具类 ===== */
+.emoji-align-top { vertical-align: top !important; }
+.emoji-align-middle { vertical-align: middle !important; }
+.emoji-align-bottom { vertical-align: bottom !important; }
+.emoji-align-baseline { vertical-align: baseline !important; }
+.emoji-align-text-top { vertical-align: text-top !important; }
+.emoji-align-text-bottom { vertical-align: text-bottom !important; }
+
+.emoji-no-transform { transform: none !important; }
+.emoji-no-filter { filter: none !important; }
+
+/* ===== 调试辅助 ===== */
+.emoji-debug::before {
+    content: attr(data-emoji) " [" attr(data-class) "]";
+    font-size: 0.7em;
+    color: #6c757d;
+    display: block;
+}
+
+/* ===== 性能优化 ===== */
+.emoji-icon {
+    /* 启用硬件加速 */
+    transform: translateZ(0);
+    
+    /* 提升渲染性能 */
+    backface-visibility: hidden;
+    
+    /* 防止闪烁 */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== 无障碍支持 ===== */
+.emoji-icon[role="img"] {
+    /* 为屏幕阅读器提供替代文本 */
+    speak: none;
+}
+
+.emoji-icon[aria-label] {
+    /* 确保有意义的标签 */
+    text-indent: -9999px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* ===== 特定组件适配 ===== */
+
+/* 文件树Emoji图标 */
+.file-tree .emoji-icon {
+    font-size: 0.9em;
+    margin-right: 0.25rem;
+}
+
+/* 搜索结果Emoji图标 */
+.search-result .emoji-icon {
+    font-size: 0.9em;
+    margin-right: 0.25rem;
+}
+
+/* 任务列表Emoji图标 */
+.task-item .emoji-icon {
+    font-size: 1em;
+    margin-right: 0.5rem;
+}
+
+/* 权限信息Emoji图标 */
+.permission-info .emoji-icon {
+    font-size: 0.9em;
+    margin-right: 0.25rem;
+}
+
+/* 状态徽章Emoji图标 */
+.status-badge .emoji-icon {
+    font-size: 0.8em;
+    margin-right: 0.2rem;
+}

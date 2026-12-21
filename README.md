@@ -1,6 +1,7 @@
 # 自托管文件盘 — 替代网盘，整拖上传 + 安全加固
 
 > 系列第 6 集配套仓库 · 一个人的全栈军火库。
+> **完整源码开源**：Express 后端 + 46 个 EJS 视图 + 权限/角色体系 + 拖拽上传 + 路径遍历防护 + Docker/systemd 双部署，脱敏后原样放出。
 > 系列配套仓库 · [EP1](https://github.com/cx08080088/local-ai-smart-router) · [EP2](https://github.com/cx08080088/local-llm-tuning) · [EP3](https://github.com/cx08080088/local-comfyui-pack) · [EP4](https://github.com/cx08080088/freechat-selfhosted) · [EP5](https://github.com/cx08080088/chili-fatloss-app)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -28,18 +29,29 @@
 
 ## 文档
 
-> 待补充：部署 SOP、安全清单、update.bat 打包体系说明（源项目文档整理中）。
+| [docs/DEMO_ACCOUNTS.md](docs/DEMO_ACCOUNTS.md) | 演示账号说明（3 个假用户，首次部署必改密） |
+| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | 文件/目录/权限/归档 API 全清单 |
+| [docs/PERMISSION_SYSTEM_GUIDE.md](docs/PERMISSION_SYSTEM_GUIDE.md) | 用户→角色→目录权限模型与实测 |
+| [docs/SECURITY_FIXES.md](docs/SECURITY_FIXES.md) | 路径遍历、zip-slip、鉴权绕过修复实录 |
+| [docs/HTTPS_DEVELOPMENT_GUIDE.md](docs/HTTPS_DEVELOPMENT_GUIDE.md) | 本地 HTTPS 证书与反向代理配置 |
 
 ## 快速开始
 
 ```bash
-# 参见 docs/ 下的部署/架构文档（整理中）
-# 本仓库为技术配套包，聚焦架构思路与配置清单，不放完整业务源码。
+npm install
+cp .env.example .env       # 填入 SESSION_SECRET / MONGODB_URI
+npm start                  # 或 docker compose up --build -d
 ```
+
+> 仓库结构：`app.js` 主入口 · `routes/`(12) · `controllers/`(3) · `services/`(11) ·
+> `utils/`(14) · `views/`(46 EJS) · `public/`(63) · `config/`（用户/目录/角色配置）。
+> `config/users.json` 是 3 个假用户样例（真实员工数据 139 条已全部剔除），首次部署务必改密。
 
 ## 隐私与脱敏
 
-已做全量脱敏：真实域名、公网 IP、本机路径、账号凭据一律不入库。
+已做全量脱敏：真实员工姓名/手机号（139 条）、客户案例文档（aikefu 整包）、
+真实域名、公网/内网 IP、本机路径、账号凭据一律不入库。示例 `YOUR.SERVER.IP` /
+`/mnt/usb-archive` / `CHANGE_ME_*` 请替换为自己的值。
 
 ## 系列导航（10 仓）
 

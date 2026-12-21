@@ -1,0 +1,69 @@
+<!-- 编辑目录模态框 -->
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-light border-0 py-3">
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-pencil-square me-2 text-primary"></i>编辑目录配置
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="edit-directory-form">
+                    <input type="hidden" id="edit-key">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="edit-path" placeholder="目录路径" required>
+                                <label for="edit-path">目录路径</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="edit-displayName" placeholder="显示名称">
+                                <label for="edit-displayName">显示名称</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="edit-icon" placeholder="图标">
+                                <label for="edit-icon">图标 (Emoji)</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-floating mb-3">
+                                <input type="color" class="form-control h-auto" id="edit-color" style="min-height: 58px;">
+                                <label for="edit-color">颜色</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <select class="form-select" id="edit-type">
+                                    <option value="custom">自定义 (Custom)</option>
+                                    <option value="user">用户目录 (User)</option>
+                                    <option value="public">公共目录 (Public)</option>
+                                    <option value="personal">个人目录 (Personal)</option>
+                                </select>
+                                <label for="edit-type">目录类型</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-floating mb-3">
+                        <textarea class="form-control" id="edit-description" placeholder="描述" style="height: 100px;"></textarea>
+                        <label for="edit-description">描述信息</label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0 p-4">
+                <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary px-5" onclick="saveDirectoryChanges()">
+                    <i class="bi bi-check-lg me-1"></i>保存更改
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

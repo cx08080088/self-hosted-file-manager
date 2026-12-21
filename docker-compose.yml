@@ -1,0 +1,114 @@
+# 文件管理系统 v7 —— 单机 Docker 部署（69 服务器）
+#
+# 启动：docker compose up -d --build
+# 停止：docker compose down        （保留 mongo/redis 数据卷）
+# 凭据：项目根 .env（chmod 600，已加入 .gitignore），仅用于变量插值
+#
+# 设计要点：
+# 1. Redis / MongoDB 只在内部网络 fm-net 暴露，不占用宿主机 6379 / 27017
+#    （这两个端口已被 lawlive / xianyu 等其他项目的容器占用）。
+# 2. USB 资料盘由宿主机 fstab 挂载到 /mnt/usb-archive，再原路径 bind mount
+#    进 app 容器，FILE_MANAGER_ROOT 保持不变，路径适配层无需改动。
+# 3. app 以 uid/gid 1000 运行，与宿主机 mirror 用户一致，可读写 NTFS 盘。
+# 4. NODE_ENV 保持 development：production 会把会话 cookie 标记为 Secure，
+#    纯 HTTP 访问将无法保持登录；配好 HTTPS 反向代理后再调整。
+
+name: file-manager
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: file-manager-system:v7-linux
+    container_name: file-manager-app
+    restart: unless-stopped
+    user: "1000:1000"
+    working_dir: /usr/src/app
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: development
+      PORT: "3001"
+      FILE_MANAGER_ROOT: /mnt/usb-archive
+      SESSION_SECRET: ${SESSION_SECRET:?请在 .env 中设置 SESSION_SECRET}
+      MONGODB_URI: "mongodb://${MONGO_ROOT_USERNAME:?请在 .env 中设置 MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD:?请在 .env 中设置 MONGO_ROOT_PASSWORD}@mongo:27017/file-manager?authSource=admin"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?请在 .env 中设置 REDIS_PASSWORD}
+      # 让 start-linux.sh 跳过 .env，避免覆盖上面注入的容器内地址与凭据
+      DOTENV_LOAD: "0"
+      # 单次目录打包上限：超限返回 413 明确提示，避免超大目录导致响应长期不结束
+      ZIP_MAX_FILES: ${ZIP_MAX_FILES:-3000}
+      ZIP_MAX_BYTES_MB: ${ZIP_MAX_BYTES_MB:-1024}
+    volumes:
+      - /mnt/usb-archive:/mnt/usb-archive:rw
+      - ./config:/usr/src/app/config:rw
+      - ./certs:/usr/src/app/certs:rw
+      - ./logs:/usr/src/app/logs:rw
+      - ./uploads:/usr/src/app/uploads:rw
+      - ./temp:/usr/src/app/temp:rw
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:3001/health >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - fm-net
+
+  mongo:
+    # 固定 8.0.8：mongo:8.0 滚动标签的新版本在 Linux 内核 >= 6.19 上会拒绝启动
+    # （MongoDB SERVER-121912），本机内核为 7.0.0-42-generic。
+    # 8.0.8 已在本机由 lawlive 项目稳定使用，且镜像自带 mongosh。
+    image: mongo:8.0.8
+    container_name: file-manager-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?请在 .env 中设置 MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?请在 .env 中设置 MONGO_ROOT_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+    expose:
+      - "27017"
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet -u \"$$MONGO_INITDB_ROOT_USERNAME\" -p \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval \"db.adminCommand('ping').ok\" | grep -q 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+    networks:
+      - fm-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: file-manager-redis
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?请在 .env 中设置 REDIS_PASSWORD}
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes"]
+    volumes:
+      - redis-data:/data
+    expose:
+      - "6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping 2>/dev/null | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+    networks:
+      - fm-net
+
+volumes:
+  mongo-data:
+  redis-data:
+
+networks:
+  fm-net:
+    driver: bridge

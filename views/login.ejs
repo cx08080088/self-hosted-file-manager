@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>档案/案卷管理系统 - 登录</title>
+    <!-- Favicon 配置 -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body class="icon-mode-bootstrap">
+    <div class="login-container loading">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-shield-lock-fill system-icon"></i>
+                <h3>档案/案卷管理系统</h3>
+                <p class="mb-0 opacity-75">安全、专业的文档管理平台</p>
+            </div>
+            <div class="card-body">
+                <!-- 错误提示（passport failureFlash 写入 flash 'error'，GET /login 以 error 变量渲染） -->
+                <% if (typeof error !== 'undefined' && error && error.length > 0) { %>
+                    <div class="alert alert-danger d-flex align-items-center">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <div><%= Array.isArray(error) ? error.join('；') : error %></div>
+                    </div>
+                <% } %>
+
+                <% if (typeof error_msg !=='undefined' && error_msg.length > 0) { %>
+                    <div class="alert alert-danger d-flex align-items-center">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <div><%= error_msg %></div>
+                    </div>
+                <% } %>
+
+                <% if (typeof success_msg !=='undefined' && success_msg.length > 0) { %>
+                    <div class="alert alert-success d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        <div><%= success_msg %></div>
+                    </div>
+                <% } %>
+                <div class="register-link mt-3 text-center">
+                    还没有账户？<a href="/register" class="text-decoration-none">立即注册</a>
+                </div>
+                <!-- 登录表单组件 -->
+                <%- include('login/components/login_form') %>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚本 -->
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/disable-context-menu.js"></script>
+    <script src="/js/login.js"></script>
+</body>
+
+</html>

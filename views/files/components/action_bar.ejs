@@ -1,0 +1,92 @@
+<div class="card-header d-flex justify-content-between align-items-center file-list-header">
+    <div class="d-flex align-items-center flex-grow-1" style="min-width:0;">
+        <div class="btn-group btn-group-sm me-3">
+            <!-- 后退按钮 -->
+            <button id="backBtn" class="btn btn-outline-secondary" title="后退" disabled>
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <!-- 前进按钮 -->
+            <button id="forwardBtn" class="btn btn-outline-secondary" title="前进" disabled>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
+        <!-- 当前路径显示：地址栏（可复制分享地址 / 清空 / 粘贴回车跳转） -->
+        <div id="addressBar" class="d-flex align-items-center flex-grow-1" style="min-width:0;">
+            <div class="input-group input-group-sm" style="min-width:0;">
+                <span class="input-group-text bg-white" id="addressBarIcon" title="当前位置">
+                    <i class="bi bi-house-door-fill"></i>
+                </span>
+                <input type="text" class="form-control" id="currentPath"
+                    aria-label="当前位置/分享地址" title="当前位置/分享地址（可一键复制、清空，粘贴分享地址后回车跳转）"
+                    autocomplete="off" spellcheck="false"
+                    style="cursor:text;min-width:0;">
+                <button class="btn btn-outline-secondary" type="button" id="copyAddressBtn" title="一键复制分享地址">
+                    <i class="bi bi-clipboard"></i>
+                </button>
+                <button class="btn btn-outline-secondary" type="button" id="clearAddressBtn" title="清空（粘贴分享地址后回车跳转）">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 text-nowrap">
+        <!-- 上传文件按钮 -->
+        <button id="uploadBtn" class="btn btn-sm btn-primary" data-bs-toggle="modal"
+            data-bs-target="#uploadModal" disabled>
+            <i class="bi bi-cloud-arrow-up me-1"></i>上传
+        </button>
+        <!-- 新建文件夹按钮 -->
+        <button id="newFolderBtn" class="btn btn-sm btn-success" disabled>
+            <i class="bi bi-folder-plus me-1"></i>新建
+        </button>
+
+        <!-- 批量操作下拉菜单 -->
+        <div class="btn-group btn-group-sm">
+            <button type="button" class="btn btn-sm btn-outline-primary dropdown-toggle"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-list-check me-1"></i>批量
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                <li><a class="dropdown-item" href="#" onclick="selectAllItems()">
+                        <i class="bi bi-check-all me-2 text-primary"></i>全选</a>
+                </li>
+                <li><a class="dropdown-item" href="#" onclick="selectNoneItems()">
+                        <i class="bi bi-x-square me-2 text-secondary"></i>取消选择</a>
+                </li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item d-flex align-items-center" href="#" id="downloadSelected" onclick="showBatchDownloadDialogEnhanced()">
+                        <i class="bi bi-download me-2 text-success"></i>批量下载</a>
+                </li>
+                <li><a class="dropdown-item d-flex align-items-center" href="#" id="moveSelected" onclick="showBatchMoveDialog()">
+                        <i class="bi bi-arrows-move me-2 text-warning"></i>批量移动</a>
+                </li>
+                <li><a class="dropdown-item d-flex align-items-center" href="#" id="copySelected" onclick="showBatchCopyDialog()">
+                        <i class="bi bi-files me-2 text-info"></i>批量复制</a>
+                </li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item text-danger d-flex align-items-center" href="#" id="deleteSelected" onclick="showDeleteConfirmationDialog()">
+                        <i class="bi bi-trash3 me-2"></i>批量删除</a></li>
+            </ul>
+        </div>
+
+        <!-- 待办任务按钮 -->
+        <button id="tasksBtn" type="button" class="btn btn-sm btn-info position-relative" data-bs-toggle="modal"
+            data-bs-target="#tasksModal" aria-label="待办任务">
+            <i class="bi bi-list-task me-1"></i>待办
+            <span id="taskCount"
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+        </button>
+        <!-- 归档历史按钮 -->
+        <button id="archiveHistoryBtn" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-clock-history me-1"></i>历史
+        </button>
+        <!-- 操作日志按钮 -->
+        <button id="operationHistoryBtn" class="btn btn-sm btn-outline-info">
+            <i class="bi bi-journals me-1"></i>日志
+        </button>
+    </div>
+</div>

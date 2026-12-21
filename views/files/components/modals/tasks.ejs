@@ -1,0 +1,30 @@
+<!-- 任务管理模态框 -->
+<div class="modal fade" id="tasksModal" tabindex="-1" aria-labelledby="tasksModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-info text-white py-2">
+                <h5 class="modal-title fs-6" id="tasksModalLabel">
+                    <i class="bi bi-list-task me-2"></i>后台任务
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+                    <span class="small text-muted">管理正在运行或已完成的后台操作</span>
+                    <button class="btn btn-sm btn-link p-0 text-decoration-none" onclick="refreshTasks()">
+                        <i class="bi bi-arrow-clockwise me-1"></i>刷新
+                    </button>
+                </div>
+                <div id="taskList" class="task-list-container p-3" style="min-height: 200px;">
+                    <!-- 动态内容 -->
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-primary" role="status"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-top-0">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">关闭</button>
+            </div>
+        </div>
+    </div>
+</div>

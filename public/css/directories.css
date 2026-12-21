@@ -1,0 +1,52 @@
+/* Directory Management Styles */
+
+.stats-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 10px 20px rgba(118, 75, 162, 0.2);
+}
+
+.content-section {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.table th {
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6c757d;
+    border-top: none;
+}
+
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    cursor: wait;
+}
+
+.btn-group .btn {
+    padding: 0.25rem 0.5rem;
+}
+
+.card-header h5 {
+    font-size: 1.15rem;
+}
+
+.form-floating > label {
+    font-size: 0.9rem;
+}
+
+/* Custom shadow for cards */
+.shadow-sm {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Color input customization */
+input[type="color"].form-control {
+    padding: 0.375rem 0.75rem;
+}

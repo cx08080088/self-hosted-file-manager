@@ -1,0 +1,108 @@
+<!-- 编辑角色权限模态框 -->
+<div class="modal fade" id="editRoleModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">编辑角色权限</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editUserForm">
+                    <input type="hidden" name="username">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="edit_role" class="form-label">角色</label>
+                                <select class="form-select" id="edit_role" name="role">
+                                    <option value="user">普通用户</option>
+                                    <option value="guest">访客</option>
+                                    <option value="admin">管理员</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit_description" class="form-label">描述</label>
+                                <input type="text" class="form-control" id="edit_description" name="description">
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit_expiresAt" class="form-label">账户过期时间（可选）</label>
+                                <input type="datetime-local" class="form-control" id="edit_expiresAt" name="expiresAt">
+                                <div class="form-text">留空表示永不过期</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit_newPassword" class="form-label">修改密码</label>
+                                <input type="password" class="form-control" id="edit_newPassword" name="newPassword" placeholder="留空则不修改">
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-label fw-bold small mb-2">角色状态</div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="enabled" id="editEnabled">
+                                    <label class="form-check-label" for="editEnabled">
+                                        启用账户
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="disabled" id="editDisabled">
+                                    <label class="form-check-label" for="editDisabled">
+                                        禁用账户
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="locked" id="editLocked">
+                                    <label class="form-check-label" for="editLocked">
+                                        锁定账户
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="edit_browse" class="form-label">浏览权限目录</label>
+                                <textarea class="form-control" id="edit_browse" name="browse" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit_upload" class="form-label">上传权限目录</label>
+                                <textarea class="form-control" id="edit_upload" name="upload" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit_download" class="form-label">下载权限目录</label>
+                                <textarea class="form-control" id="edit_download" name="download" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit_delete" class="form-label">删除权限目录</label>
+                                <textarea class="form-control" id="edit_delete" name="delete" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit_createFolder" class="form-label">新建文件夹权限目录</label>
+                                <textarea class="form-control" id="edit_createFolder" name="createFolder" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit_rename" class="form-label">重命名权限目录</label>
+                                <textarea class="form-control" id="edit_rename" name="rename" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit_modify" class="form-label">移动/复制权限目录</label>
+                                <textarea class="form-control" id="edit_modify" name="modify" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit_archive" class="form-label">归档权限目录</label>
+                                <textarea class="form-control" id="edit_archive" name="archive" rows="2" placeholder="每行一个目录路径"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="edit_archiveTarget" class="form-label">归档目标目录</label>
+                                <textarea class="form-control" id="edit_archiveTarget" name="archiveTarget" rows="2" placeholder="每行一个目标目录，如: E:\Archive"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg me-1"></i>取消
+                </button>
+                <button type="button" class="btn btn-primary" onclick="updateRole()">
+                    <i class="bi bi-check-lg me-1"></i>保存
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

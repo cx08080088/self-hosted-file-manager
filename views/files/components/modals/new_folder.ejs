@@ -1,0 +1,33 @@
+<!-- 新建文件夹模态框 -->
+<div class="modal fade" id="newFolderModal" tabindex="-1" aria-labelledby="newFolderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-success text-white py-2">
+                <h5 class="modal-title fs-6" id="newFolderModalLabel">
+                    <i class="bi bi-folder-plus me-2"></i>新建文件夹
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="folderLocationInput" class="form-label small fw-bold">所在位置</label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-folder2"></i></span>
+                        <input type="text" id="folderLocationInput" class="form-control bg-light border-start-0" readonly>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="folderNameInput" class="form-label small fw-bold">名称</label>
+                    <input type="text" class="form-control" id="folderNameInput" placeholder="请输入文件夹名称" autofocus>
+                    <div class="form-text small">支持中英文、数字、下划线和连字符</div>
+                </div>
+            </div>
+            <div class="modal-footer border-top-0 pt-0">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-sm btn-success px-4" id="confirmNewFolder">
+                    <i class="bi bi-check2 me-1"></i>创建
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+<!-- 重命名模态框 -->
+<div class="modal fade" id="renameModal" tabindex="-1" aria-labelledby="renameModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white py-2">
+                <h5 class="modal-title fs-6" id="renameModalLabel">
+                    <i class="bi bi-pencil-square me-2"></i>重命名
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="originalName" class="form-label small fw-bold">原名称</label>
+                    <input type="text" id="originalName" class="form-control form-control-sm bg-light" readonly>
+                </div>
+                <div class="mb-3">
+                    <label for="newNameInput" class="form-label small fw-bold">新名称</label>
+                    <input type="text" class="form-control" id="newNameInput" placeholder="请输入新名称">
+                    <div class="invalid-feedback">名称不能为空或格式不正确</div>
+                </div>
+            </div>
+            <div class="modal-footer border-top-0 pt-0">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-sm btn-primary px-4" id="confirmRename">
+                    <i class="bi bi-check2 me-1"></i>重命名
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

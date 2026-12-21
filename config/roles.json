@@ -1,0 +1,213 @@
+{
+  "guest": {
+    "roleid": "10001",
+    "role": "guest",
+    "name": "访客",
+    "description": "只读访问权限，可以浏览和下载公共文件",
+    "permissions": {
+      "browse": [
+        "/mnt/usb-archive/Public"
+      ],
+      "upload": [],
+      "download": [
+        "/mnt/usb-archive/Public"
+      ],
+      "delete": [],
+      "createFolder": [],
+      "rename": [],
+      "modify": [],
+      "archive": [],
+      "archiveTarget": []
+    },
+    "createdAt": "2025-12-26T10:00:00.000Z",
+    "updatedAt": "2025-12-26T10:00:00.000Z"
+  },
+  "user": {
+    "roleid": "10002",
+    "role": "user",
+    "name": "普通用户",
+    "description": "基础用户权限，可以操作自己的文件和公共文件",
+    "permissions": {
+      "browse": [
+        "/mnt/usb-archive/Public",
+        "/mnt/usb-archive/案件归档目录"
+      ],
+      "upload": [
+        "/mnt/usb-archive/Public"
+      ],
+      "download": [
+        "/mnt/usb-archive/Public",
+        "/mnt/usb-archive/案件归档目录"
+      ],
+      "delete": [],
+      "createFolder": [
+        "/mnt/usb-archive/Public"
+      ],
+      "rename": [],
+      "modify": [],
+      "archive": [],
+      "archiveTarget": []
+    },
+    "createdAt": "2025-12-26T10:00:00.000Z",
+    "updatedAt": "2025-12-26T10:00:00.000Z"
+  },
+  "admin": {
+    "roleid": "10003",
+    "role": "admin",
+    "name": "管理员",
+    "description": "系统管理员，拥有所有权限",
+    "permissions": {
+      "browse": [
+        "/mnt/usb-archive/"
+      ],
+      "upload": [
+        "/mnt/usb-archive/"
+      ],
+      "download": [
+        "/mnt/usb-archive/"
+      ],
+      "delete": [
+        "/mnt/usb-archive/"
+      ],
+      "createFolder": [
+        "/mnt/usb-archive/"
+      ],
+      "rename": [
+        "/mnt/usb-archive/"
+      ],
+      "modify": [
+        "/mnt/usb-archive/"
+      ],
+      "archive": [
+        "/mnt/usb-archive/"
+      ],
+      "archiveTarget": [
+        "/mnt/usb-archive/"
+      ]
+    },
+    "createdAt": "2025-12-26T10:00:00.000Z",
+    "updatedAt": "2025-12-26T10:00:00.000Z"
+  },
+  "test": {
+    "roleid": "10004",
+    "role": "test",
+    "name": "销售",
+    "description": "一部/二部/三部/四部/二转中心",
+    "permissions": {
+      "browse": [
+        "/mnt/usb-archive/Public\\合同查询目录",
+        "/mnt/usb-archive/Public\\律师函查询目录"
+      ],
+      "upload": [],
+      "download": [
+        "/mnt/usb-archive/Public\\合同查询目录",
+        "/mnt/usb-archive/Public\\律师函查询目录"
+      ],
+      "delete": [],
+      "createFolder": [],
+      "rename": [],
+      "modify": [],
+      "archive": [],
+      "archiveTarget": []
+    },
+    "createdAt": "2025-12-26T10:56:23.564Z",
+    "updatedAt": "2026-04-27T03:26:47.746Z"
+  },
+  "法务": {
+    "roleid": "10005",
+    "role": "法务",
+    "name": "法务",
+    "description": "法务/律助/律师",
+    "permissions": {
+      "browse": [
+        "/mnt/usb-archive/Public\\律师函查询目录",
+        "/mnt/usb-archive/案件归档目录",
+        "/mnt/usb-archive/Users",
+        "/mnt/usb-archive/Public\\合同查询目录",
+        "/mnt/usb-archive/Public\\法务其他文书统计"
+      ],
+      "upload": [],
+      "download": [
+        "/mnt/usb-archive/Public\\律师函查询目录",
+        "/mnt/usb-archive/案件归档目录",
+        "/mnt/usb-archive/Users",
+        "/mnt/usb-archive/Public\\合同查询目录",
+        "/mnt/usb-archive/Public\\法务其他文书统计"
+      ],
+      "delete": [],
+      "createFolder": [
+        "/mnt/usb-archive/Public\\法务其他文书统计"
+      ],
+      "rename": [
+        "/mnt/usb-archive/Public\\法务其他文书统计"
+      ],
+      "modify": [
+        "/mnt/usb-archive/Public\\法务其他文书统计"
+      ],
+      "archive": [],
+      "archiveTarget": []
+    },
+    "createdAt": "2026-04-25T06:50:19.929Z",
+    "updatedAt": "2026-04-27T03:28:22.413Z"
+  },
+  "法务客服": {
+    "roleid": "10006",
+    "role": "法务客服",
+    "name": "法务客服",
+    "description": "法务客服",
+    "permissions": {
+      "browse": [
+        "/mnt/usb-archive/Public\\合同查询目录",
+        "/mnt/usb-archive/案件归档目录",
+        "/mnt/usb-archive/Users",
+        "/mnt/usb-archive/Public\\律师函查询目录"
+      ],
+      "upload": [],
+      "download": [
+        "/mnt/usb-archive/Public\\合同查询目录",
+        "/mnt/usb-archive/案件归档目录",
+        "/mnt/usb-archive/Users",
+        "/mnt/usb-archive/Public\\律师函查询目录"
+      ],
+      "delete": [],
+      "createFolder": [],
+      "rename": [],
+      "modify": [],
+      "archive": [],
+      "archiveTarget": []
+    },
+    "createdAt": "2026-04-25T06:50:44.070Z",
+    "updatedAt": "2026-04-27T03:29:09.750Z"
+  },
+  "数据组": {
+    "roleid": "10007",
+    "role": "数据组",
+    "name": "数据组",
+    "description": "数据组",
+    "permissions": {
+      "browse": [
+        "/mnt/usb-archive/Public"
+      ],
+      "upload": [
+        "/mnt/usb-archive/Public"
+      ],
+      "download": [
+        "/mnt/usb-archive/Public"
+      ],
+      "delete": [],
+      "createFolder": [
+        "/mnt/usb-archive/Public"
+      ],
+      "rename": [
+        "/mnt/usb-archive/Public"
+      ],
+      "modify": [
+        "/mnt/usb-archive/Public"
+      ],
+      "archive": [],
+      "archiveTarget": []
+    },
+    "createdAt": "2026-04-25T08:32:13.181Z",
+    "updatedAt": "2026-04-25T09:20:31.866Z"
+  }
+}

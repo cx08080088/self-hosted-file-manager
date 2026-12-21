@@ -1,0 +1,46 @@
+<!-- 归档模态框 -->
+<div class="modal fade" id="archiveModal" tabindex="-1" aria-labelledby="archiveModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-warning py-2">
+                <h5 class="modal-title fs-6" id="archiveModalLabel">
+                    <i class="bi bi-archive me-2"></i>项目归档
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6 border-end">
+                        <label for="archiveSourcePath" class="form-label small fw-bold">归档源</label>
+                        <input type="text" id="archiveSourcePath" class="form-control form-control-sm bg-light mb-3" readonly>
+                        
+                        <label for="archiveTargetSelect" class="form-label small fw-bold">目标目录</label>
+                        <select id="archiveTargetSelect" class="form-select form-select-sm mb-3">
+                            <!-- 动态加载 -->
+                        </select>
+                        
+                        <div class="alert alert-warning py-2 small mb-0">
+                            <i class="bi bi-exclamation-triangle me-2"></i><strong>注意：</strong>
+                            归档操作将源项目移动到归档区，并在原位置保留引用记录。
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-label small fw-bold">内容预览</div>
+                        <div id="archiveContentPreview" class="border rounded p-2 bg-light preview-container" style="height: 180px; overflow-y: auto;">
+                            <!-- 预览内容 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-top-0 pt-0">
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="minimizeArchiveBtn" style="display: none;">
+                    <i class="bi bi-dash-lg me-1"></i>最小化
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-sm btn-warning px-4" id="archiveSubmit">
+                    <i class="bi bi-archive me-1"></i>开始归档
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

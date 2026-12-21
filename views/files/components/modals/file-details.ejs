@@ -1,0 +1,97 @@
+<div class="modal fade" id="fileDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-info-circle icon-me-2"></i>文件详情</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <!-- 基本信息部分 - 使用文件图标 -->
+                        <h6><i class="bi bi-file-earmark icon-me-2"></i>基本信息</h6>
+                        <table class="table table-sm table-borderless">
+                            <tr>
+                                <td width="120"><strong>文件名：</strong></td>
+                                <td id="detailFileName">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>文件类型：</strong></td>
+                                <td id="detailFileType">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>文件大小：</strong></td>
+                                <td id="detailFileSize">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>创建时间：</strong></td>
+                                <td id="detailCreatedAt">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>修改时间：</strong></td>
+                                <td id="detailModifiedAt">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>访问时间：</strong></td>
+                                <td id="detailAccessedAt">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>文件路径：</strong></td>
+                                <td id="detailFilePath">-</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-4">
+                        <!-- 下载地址部分 - 使用链接图标 -->
+                        <h6><i class="bi bi-link-45deg icon-me-2"></i>下载地址</h6>
+                        <div class="mb-3">
+                            <input type="text" class="form-control form-control-sm mb-2" id="downloadUrl" aria-label="下载链接" readonly>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <button class="btn btn-outline-primary btn-sm" type="button"
+                                    onclick="copyDownloadUrl(event)">
+                                    <i class="bi bi-clipboard icon-me-1"></i>复制下载地址
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 权限信息部分 - 使用盾牌图标 -->
+                        <h6><i class="bi bi-shield-check icon-me-2"></i>权限信息</h6>
+                        <div id="permissionInfo">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="permRead" disabled>
+                                <label class="form-check-label" for="permRead">读取</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="permWrite" disabled>
+                                <label class="form-check-label" for="permWrite">写入</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="permRename" disabled>
+                                <label class="form-check-label" for="permRename">重命名</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="permDelete" disabled>
+                                <label class="form-check-label" for="permDelete">删除</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="permDownload" disabled>
+                                <label class="form-check-label" for="permDownload">下载</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <!-- 关闭按钮 - 使用叉号图标 -->
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg icon-me-1"></i>关闭
+                </button>
+                <!-- 下载按钮 - 使用下载图标 -->
+                <button type="button" class="btn btn-primary" id="downloadFromDetails"
+                    onclick="downloadFromDetails()">
+                    <i class="bi bi-download icon-me-1"></i>下载文件
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

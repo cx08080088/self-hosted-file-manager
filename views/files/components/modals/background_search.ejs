@@ -1,0 +1,30 @@
+<!-- 后台搜索确认模态框：前台搜索超过30秒时提示用户是否转入后台静默搜索 -->
+<div class="modal fade" id="backgroundSearchModal" tabindex="-1" aria-labelledby="backgroundSearchModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-warning text-dark py-2">
+                <h5 class="modal-title fs-6" id="backgroundSearchModalLabel">
+                    <i class="bi bi-hourglass-split me-2"></i>搜索时间较长
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="backgroundSearchDesc" class="mb-2 small"></p>
+                <p class="mb-0 small text-muted">
+                    <i class="bi bi-info-circle me-1"></i>后台搜索完成后，将提醒您到「待办任务」中点击查看搜索结果，支持翻页、选择与下载。
+                </p>
+            </div>
+            <div class="modal-footer border-top-0">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal"
+                    id="backgroundSearchCancelBtn">
+                    继续前台等待
+                </button>
+                <button type="button" class="btn btn-sm btn-primary" id="confirmBackgroundSearchBtn"
+                    onclick="confirmBackgroundSearch()">
+                    <i class="bi bi-cloud-arrow-down me-1"></i>转入后台搜索
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

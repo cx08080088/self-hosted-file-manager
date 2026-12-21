@@ -1,0 +1,46 @@
+{
+  "env": {
+    "node": true,
+    "es2020": true,
+    "commonjs": true
+  },
+  "extends": "eslint:recommended",
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "script"
+  },
+  "rules": {
+    "no-console": "off",
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }]
+  },
+  "overrides": [
+    {
+      "files": ["public/**/*.js", "temp/**/*.js", "public/js/**/*.js"],
+      "env": {
+        "browser": true,
+        "es6": true
+      },
+      "rules": {
+        // allow browser globals such as document/window/EventSource
+        "no-undef": "error",
+        "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }]
+      }
+    },
+    {
+      "files": ["tests/**", "tests/**/*.js", "**/tests/**"],
+      "env": {
+        "jest": true,
+        "node": true
+      },
+      "rules": {
+        "no-undef": "off"
+      }
+    },
+    {
+      "files": ["**/*.test.js", "**/*.spec.js"],
+      "env": {
+        "jest": true
+      }
+    }
+  ]
+}

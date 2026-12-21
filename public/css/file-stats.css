@@ -1,0 +1,94 @@
+/**
+ * 文件统计信息样式表
+ * 用于显示目录/文件数量和总大小
+ */
+
+.file-stats-container {
+  display: flex;
+  gap: 20px;
+  padding: 12px 16px;
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.file-stats-group {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #495057;
+  white-space: nowrap;
+}
+
+.stat-item i {
+  font-size: 1rem;
+  color: #6c757d;
+  min-width: 1rem;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.stat-item-label {
+  font-weight: 500;
+  color: #495057;
+  margin-right: 4px;
+}
+
+.stat-item-value {
+  font-weight: 600;
+  color: #212529;
+  font-family: 'Courier New', monospace;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 20px;
+  background-color: #dee2e6;
+  margin: 0 4px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .file-stats-container {
+    gap: 12px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .file-stats-group {
+    gap: 12px;
+  }
+
+  .stat-item {
+    gap: 4px;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+}
+
+/* 加载状态 */
+.file-stats-loading {
+  color: #6c757d;
+  font-style: italic;
+}
+
+/* 空目录状态 */
+.file-stats-empty {
+  color: #999;
+  padding: 12px 16px;
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  font-size: 0.9rem;
+  text-align: center;
+}

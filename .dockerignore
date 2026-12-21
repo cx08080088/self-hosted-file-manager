@@ -1,0 +1,33 @@
+# 版本库与编辑器产物
+.git
+.gitignore
+.DS_Store
+*~
+*.bak
+
+# 凭据与本机环境（绝不进入镜像层；Compose 通过 .env 插值 / bind mount 提供）
+.env
+.env.*
+config/
+certs/
+info.txt
+cookies.txt
+*.key
+*.crt
+*.pem
+
+# 运行时数据（由 Compose bind mount 提供）
+logs/
+uploads/
+temp/
+temp-check/
+
+# 文档、备份与日志（体积大且非运行所需）
+docs/
+*.log
+*.tgz
+*.tar.gz
+*.zip
+
+# 依赖缓存（node_modules 主体需要保留，用于离线构建）
+node_modules/.cache

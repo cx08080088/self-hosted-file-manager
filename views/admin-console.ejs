@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>操作历史控制台 - 档案/案卷管理系统</title>
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/admin.css" rel="stylesheet">
+    <link href="/css/admin-console.css" rel="stylesheet">
+    <link href="/css/console-buttons.css?v=20261116-2" rel="stylesheet">
+    <script src="/js/chart.min.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="bg-light">
+    <!-- 顶部导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/home">
+                <i class="bi bi-file-earmark-text"></i> 档案/案卷管理系统
+            </a>
+            
+            <div class="navbar-nav ms-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="d-inline-flex align-items-center">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" style="width: 28px; height: 28px; font-size: 0.8rem;">
+                                <%= (user.realName && user.realName.charAt(0)) || user.username.charAt(0).toUpperCase() %>
+                            </div>
+                            <%= user.realName || user.username %>
+                        </div>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/profile">
+                            <i class="bi bi-person me-2"></i>个人资料
+                        </a></li>
+                        <li><a class="dropdown-item" href="/profile" onclick="document.getElementById('password-tab').click(); return false;">
+                            <i class="bi bi-shield-lock me-2"></i>修改密码
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/logout">
+                            <i class="bi bi-box-arrow-right me-2"></i>退出登录
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- 引入侧边栏组件 -->
+            <%- include('../views/components/admin_sidebar', { activePage: 'admin-console' }) %>
+
+            <!-- 主内容区 -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <div class="d-flex align-items-center gap-3">
+                        <h1 class="h2 mb-0">操作历史控制台</h1>
+                        <div class="connection-status connected" id="connectionStatus">
+                            <span class="status-indicator status-success"></span>
+                            已连接
+                        </div>
+                    </div>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="pauseMonitoring()" id="pauseBtn">
+                            <i class="bi bi-pause"></i> 暂停
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="clearDisplay()" id="clearBtn">
+                            <i class="bi bi-x-circle"></i> 清空显示
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="exportLogs()">
+                            <i class="bi bi-download"></i> 导出
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 统计卡片 -->
+                <div class="stats-row">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-number" id="totalOperations">0</div>
+                                <div>总操作数</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-number" id="activeUsers">0</div>
+                                <div>活跃用户</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-number" id="successRate">0%</div>
+                                <div>成功率</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-number" id="failedOperations">0</div>
+                                <div>失败操作</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 数据可视化图表 -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-8">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0"><i class="bi bi-graph-up"></i> 操作趋势</h6>
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-primary active" onclick="updateTrendChart('hour')">1小时</button>
+                                    <button class="btn btn-outline-primary" onclick="updateTrendChart('day')">24小时</button>
+                                    <button class="btn btn-outline-primary" onclick="updateTrendChart('week')">7天</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="trendChart" height="120"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-header bg-white">
+                                <h6 class="mb-0"><i class="bi bi-pie-chart"></i> 操作类型分布</h6>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="typeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 筛选器 -->
+                <div class="filters-row">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-3">
+                            <label class="form-label small mb-1">全文搜索</label>
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control" id="searchInput" placeholder="搜索关键词..." oninput="debounceSearch()">
+                                <button class="btn btn-outline-primary" type="button" onclick="executeSearch()">
+                                    <i class="bi bi-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small mb-1">操作类型</label>
+                            <select class="form-select form-select-sm" id="filterOperationType" onchange="applyFiltersAndRender()">
+                                <option value="">所有操作类型</option>
+                                <option value="upload">上传</option>
+                                <option value="download">下载</option>
+                                <option value="copy">复制</option>
+                                <option value="move">移动</option>
+                                <option value="delete">删除</option>
+                                <option value="rename">重命名</option>
+                                <option value="create_directory">创建文件夹</option>
+                                <option value="archive">归档</option>
+                                <option value="extract">解压</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small mb-1">用户</label>
+                            <select class="form-select form-select-sm" id="filterUsername" onchange="applyFiltersAndRender()">
+                                <option value="">所有用户</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small mb-1">状态</label>
+                            <select class="form-select form-select-sm" id="filterStatus" onchange="applyFiltersAndRender()">
+                                <option value="">所有状态</option>
+                                <option value="success">成功</option>
+                                <option value="failed">失败</option>
+                                <option value="partial">部分成功</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small mb-1">路径筛选</label>
+                            <input type="text" class="form-control form-control-sm" id="filterPath" placeholder="输入路径关键词" oninput="debounceFilter()">
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-label small mb-1">时间</label>
+                            <button type="button" class="btn btn-sm btn-outline-info w-100" data-bs-toggle="collapse" data-bs-target="#timeFilterCollapse">
+                                <i class="bi bi-clock"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 时间筛选折叠面板 -->
+                    <div class="collapse mt-2" id="timeFilterCollapse">
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <label class="form-label small mb-1">开始时间</label>
+                                <input type="datetime-local" class="form-control form-control-sm" id="filterStartTime" onchange="applyFiltersAndRender()">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small mb-1">结束时间</label>
+                                <input type="datetime-local" class="form-control form-control-sm" id="filterEndTime" onchange="applyFiltersAndRender()">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-2 mt-2">
+                        <div class="col-md-6">
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-sm btn-outline-primary" onclick="applyFiltersAndRender()">
+                                    <i class="bi bi-funnel"></i> 应用筛选
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetFilters()">
+                                    <i class="bi bi-arrow-counterclockwise"></i> 重置筛选
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <small class="text-muted" id="filterInfo">显示内存中的数据</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 操作记录列表 -->
+                <div class="console-container">
+                    <div class="operations-container" id="operationsList">
+                        <div class="text-center text-muted py-5">
+                            <div class="spinner-border" role="status">
+                                <span class="visually-hidden">加载中...</span>
+                            </div>
+                            <div class="mt-3">连接服务器...</div>
+                        </div>
+                    </div>
+                    <!-- 加载更多按钮 -->
+                    <div class="text-center py-3">
+                        <button type="button" class="btn btn-outline-primary" onclick="loadMoreHistory()" id="loadMoreBtn" style="display: none;">
+                            <i class="bi bi-chevron-down"></i> 加载更多历史记录
+                        </button>
+                        <small class="text-muted ms-3" id="recordCount">已加载 0 条记录</small>
+                    </div>
+                    <!-- 分页导航 -->
+                    <nav class="mt-3" id="paginationNav" style="display: none;">
+                        <ul class="pagination justify-content-center" id="paginationList">
+                            <!-- 动态生成分页 -->
+                        </ul>
+                    </nav>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 操作详情模态框 -->
+    <div class="modal fade" id="operationModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">操作详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body operation-details" id="operationDetails">
+                    <!-- 动态内容 -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚本引用 -->
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/utils/helpers.js"></script>
+    <script>
+        // 检查 Chart.js 是否加载
+        if (typeof Chart === 'undefined') {
+            console.error('Chart.js 未加载，请检查 /js/chart.min.js 文件是否存在');
+            alert('图表库加载失败，请刷新页面重试');
+        }
+    </script>
+    <script src="/js/admin-console.js"></script>
+</body>
+</html>

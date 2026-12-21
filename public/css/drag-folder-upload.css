@@ -1,0 +1,221 @@
+/* 拖拽上传文件夹样式 */
+.upload-drop-zone {
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  background-color: #f8f9fa;
+  min-height: 120px;
+}
+
+.upload-drop-zone:hover {
+  background-color: #f0f2f5;
+  border-color: #adb5bd !important;
+}
+
+.upload-drop-zone.drag-over {
+  border-color: #0d6efd !important;
+  background-color: #e7f3ff !important;
+  transform: scale(1.01);
+  box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+}
+
+.upload-drop-zone.drag-over::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(13, 110, 253, 0.05);
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.upload-drop-zone.drag-folder {
+  border-color: #198754 !important;
+  background-color: #e6f4ea !important;
+  box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.15);
+}
+
+.upload-drop-zone.drag-folder::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(25, 135, 84, 0.05);
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.upload-drop-zone .upload-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(13, 110, 253, 0.95);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  z-index: 20;
+  display: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-weight: 500;
+}
+
+.upload-drop-zone.drag-over .upload-hint {
+  display: block;
+}
+
+/* 上传按钮组样式 */
+.upload-drop-zone .btn-group {
+  gap: 8px;
+}
+
+.upload-drop-zone label {
+  cursor: pointer;
+  margin: 0;
+}
+
+.upload-drop-zone label:hover {
+  opacity: 0.8;
+}
+
+/* 文件夹预览样式 */
+.folder-preview-item {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.folder-preview-item:last-child {
+  border-bottom: none;
+}
+
+.folder-preview-item:hover {
+  background-color: #f8f9fa;
+}
+
+.folder-preview-item .folder-icon {
+  color: #fd7e14;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.folder-preview-item .folder-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.folder-preview-item .folder-name {
+  margin-bottom: 6px;
+  color: #212529;
+  word-break: break-word;
+}
+
+.folder-preview-item .file-count {
+  margin-left: auto;
+  background-color: #e9ecef;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 文件夹结构预览 */
+.folder-structure {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #6c757d;
+  padding-left: 12px;
+  border-left: 2px solid #dee2e6;
+  max-height: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder-structure .folder-item {
+  margin: 3px 0;
+  padding-left: 12px;
+  position: relative;
+}
+
+.folder-structure .folder-item::before {
+  content: '📁';
+  position: absolute;
+  left: -8px;
+}
+
+.folder-structure .file-item {
+  margin: 2px 0;
+  padding-left: 16px;
+  position: relative;
+  color: #666;
+}
+
+.folder-structure .file-item::before {
+  content: '├─';
+  position: absolute;
+  left: 0;
+  color: #999;
+}
+
+/* 拖拽状态指示器 */
+.drag-status-indicator {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 16px 32px;
+  border-radius: 8px;
+  z-index: 9999;
+  font-size: 1rem;
+  display: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  font-weight: 500;
+}
+
+.drag-status-indicator.show {
+  display: block;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -55%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 576px) {
+  .upload-drop-zone {
+    min-height: 100px;
+  }
+
+  .upload-drop-zone .d-grid {
+    gap: 6px;
+  }
+
+  .folder-preview-item {
+    flex-direction: column;
+    padding: 10px 12px;
+  }
+
+  .folder-preview-item .file-count {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+}
